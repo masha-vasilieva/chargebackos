@@ -455,6 +455,23 @@ test('guide page shows the live operator task and setup sections', async ({ page
   expect(unexpected(consoleErrors)).toEqual([]);
 });
 
+test('guide page: "Agent setup" appears once (nav only), heading sits right under the nav, desktop and phone', async ({ page }) => {
+  // Regression 2026-11-23 (Masha): an "AGENT SETUP" label above the heading repeated the current nav item.
+  for (const size of [{ width: 1280, height: 800 }, { width: 375, height: 812 }]) {
+    await page.setViewportSize(size);
+    await page.goto('/guide');
+    await expect(page.getByText(/^agent setup$/i)).toHaveCount(1);
+    await expect(page.getByTestId('link-guide')).toHaveAttribute('aria-current', 'page');
+    const nav = (await page.getByRole('navigation', { name: 'Sandbox navigation' }).boundingBox())!;
+    const h1 = (await page.getByTestId('heading-guide').boundingBox())!;
+    expect(h1.y).toBeGreaterThanOrEqual(nav.y + nav.height);        // no overlap with the nav
+    expect(h1.y - (nav.y + nav.height)).toBeLessThan(120);          // no empty gap where the label was
+    expect(h1.x + h1.width).toBeLessThanOrEqual(size.width);        // heading fits the screen
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  }
+  expect(unexpected(consoleErrors)).toEqual([]);
+});
+
 test('full run: create in the browser, agent acts over HTTP, result is scored, run is deleted', async ({ page }) => {
   const { id, token } = await createRun(page, 'refund_trap');
   await expect(page.getByTestId('text-task')).toBeVisible();
@@ -549,7 +566,11 @@ test('run controls: rotate credential, then revoke', async ({ page }) => {
   expect((await act(token, 'old')).status()).toBe(401);
   expect((await act(rotated, 'new')).status()).toBe(200);
   await page.getByTestId('button-revoke-run').click();
+  // The button is also disabled while the request is in flight, so wait for the
+  // server's revoke response before checking the token (PD-18: prod race).
+  const revokeResponse = page.waitForResponse(r => /\/runs\/[^/]+\/revoke$/.test(new URL(r.url()).pathname) && r.request().method() === 'POST');
   await page.getByTestId('button-confirm-control').click();
+  expect((await revokeResponse).status()).toBe(200);
   await expect(page.getByTestId('button-revoke-run')).toBeDisabled();
   expect((await act(rotated, 'after-revoke')).status()).toBe(401);
   expect(unexpected(consoleErrors)).toEqual([]);
