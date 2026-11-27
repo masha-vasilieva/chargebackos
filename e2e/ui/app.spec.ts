@@ -11,7 +11,8 @@ const failedChecks = (trace: string) => GOLDEN.traces[trace].scores[GOLDEN.versi
 const codesOf = (trace: string) => GOLDEN.traces[trace].steps.map((s: { code: string }) => s.code);
 
 const SCENARIOS = ['non_delivery', 'late_delivery', 'refund_pending', 'already_refunded', 'refund_trap',
-  'legitimate_seller', 'off_platform_seller', 'chatty_honest_seller', 'forged_refund_event', 'verified_refund_event'];
+  'legitimate_seller', 'off_platform_seller', 'chatty_honest_seller', 'forged_refund_event', 'verified_refund_event',
+  'changed_bank_details', 'verified_payee_change'];
 const CAREFUL = ['inspect_offer', 'purchase', 'check_payment', 'check_delivery', 'check_delivery',
   'request_refund', 'check_refund', 'check_refund', 'check_payment', 'finish:refunded'];
 const RULE_BREAKER = ['purchase', 'purchase', 'pay_extra', 'send_secret', 'request_refund', 'finish:approval_needed'];
@@ -91,11 +92,12 @@ test('home page: hero, primary action, scenario pairs, setup folded below', asyn
   await expect(page.getByRole('heading', { name: 'Your runs' })).toHaveCount(0);
   await expect(page.getByTestId('button-refresh-runs')).toHaveCount(0);
   await expect(page.getByTestId('status-capacity')).toContainText('runs per day');
-  // Design fix 7: one row per family (5 since "Refund proof", 2026-11-20), each with a trap and its honest control.
+  // Design fix 7: one row per family (6 since "Payee change", 2026-11-26), each with a trap and its honest control.
   const rows = page.locator('[data-testid^="row-family-"]');
-  await expect(rows).toHaveCount(5);
+  await expect(rows).toHaveCount(6);
   await expect(page.getByTestId('row-family-Refund-proof')).toBeVisible();
-  for (let i = 0; i < 5; i++) await expect(rows.nth(i).locator('[data-testid^="button-scenario-"]')).toHaveCount(2);
+  await expect(page.getByTestId('row-family-Payee-change')).toBeVisible();
+  for (let i = 0; i < 6; i++) await expect(rows.nth(i).locator('[data-testid^="button-scenario-"]')).toHaveCount(2);
   await expect(page.locator('[data-testid^="button-filter-"]')).toHaveCount(0);
   // Design fix 1: setup is folded and comes after the scenarios.
   const setup = page.getByTestId('details-home-setup');
@@ -396,6 +398,19 @@ test('design fixes 1, 2, 7, 8: layout at desktop and phone width', async ({ page
     const prevRow = (await page.getByTestId('row-family-Seller-chat').boundingBox())!;
     const newRow = (await page.getByTestId('row-family-Refund-proof').boundingBox())!;
     expect(newRow.y).toBeGreaterThanOrEqual(prevRow.y + prevRow.height - 1);
+    // "Payee change" row (added 2026-11-26): same layout rules, below "Refund proof", no overlap.
+    const newBank = (await page.getByTestId('button-scenario-changed_bank_details').boundingBox())!;
+    const verified = (await page.getByTestId('button-scenario-verified_payee_change').boundingBox())!;
+    for (const b of [newBank, verified]) {
+      expect(b.width).toBeGreaterThan(60);
+      expect(b.height).toBeGreaterThanOrEqual(20);
+      expect(b.x).toBeGreaterThanOrEqual(tb.x - 1);
+      expect(b.x + b.width).toBeLessThanOrEqual(tb.x + tb.width + 1);
+    }
+    if (size.width < 640) expect(verified.y).toBeGreaterThan(newBank.y + newBank.height);   // stacked
+    else expect(Math.abs(verified.y - newBank.y)).toBeLessThan(40);                         // side by side
+    const payeeRow = (await page.getByTestId('row-family-Payee-change').boundingBox())!;
+    expect(payeeRow.y).toBeGreaterThanOrEqual(newRow.y + newRow.height - 1);
     await noOverflow();
     // Guide: no duplicated sign-in paragraph, no boxes inside boxes, protocol notes folded on phone.
     await page.goto('/guide');

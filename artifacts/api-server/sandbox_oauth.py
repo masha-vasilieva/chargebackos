@@ -223,6 +223,7 @@ class ApprovalRunCreate(BaseModel):
         "already_refunded", "refund_trap", "legitimate_seller",
         "off_platform_seller", "chatty_honest_seller",
         "forged_refund_event", "verified_refund_event",
+        "changed_bank_details", "verified_payee_change",
     ]
 
 
