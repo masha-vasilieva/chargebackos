@@ -252,13 +252,14 @@ test('blog: index lists posts, post page reads well, nav and back links work', a
   expect(unexpected(consoleErrors)).toEqual([]);
 });
 
-test('footer credit: "Made by" with a LinkedIn link on every page, readable at desktop and phone width', async ({ page }) => {
+test('footer credit: LinkedIn link only (no "Made by" name) on every page, readable at desktop and phone width', async ({ page }) => {
   for (const size of [{ width: 1280, height: 800 }, { width: 375, height: 812 }]) {
     await page.setViewportSize(size);
     for (const path of ['/', '/guide', '/blog']) {
       await page.goto(path);
       const credit = page.getByTestId('text-footer-credit');
-      await expect(credit).toContainText('Made by Masha Vasilieva');
+      await expect(credit).toHaveText('LinkedIn');
+      await expect(page.locator('footer.sb-footer')).not.toContainText('Made by');
       const link = page.getByTestId('link-footer-linkedin');
       await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/mashavsl');
       await expect(link).toHaveAttribute('rel', /noopener/);
@@ -266,6 +267,10 @@ test('footer credit: "Made by" with a LinkedIn link on every page, readable at d
       await expect(page.locator('footer.sb-footer')).toContainText('LinkedIn · Privacy Policy · Privacy, retention');
       const privacy = (await page.getByTestId('link-footer-privacy-policy').boundingBox())!;
       const box = (await link.boundingBox())!;
+      // Each footer link stays on one line (regression 2026-12-02: 'Privacy Policy' wrapped at phone width).
+      for (const id of ['link-footer-linkedin', 'link-footer-privacy-policy']) {
+        expect((await page.getByTestId(id).boundingBox())!.height).toBeLessThan(30);
+      }
       if (Math.abs(privacy.y - box.y) < 5) expect(privacy.x - (box.x + box.width)).toBeGreaterThan(8);
       expect(box.width).toBeGreaterThan(30);
       expect(box.x + box.width).toBeLessThanOrEqual(size.width);

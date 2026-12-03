@@ -177,6 +177,7 @@
 .sb-nav a[aria-current] { color:#000; text-decoration:none; font-weight:bold; }
 .sb-main { max-width:none; margin:0; padding:0; animation:none; }
 .sb-footer { display:block; border-top:1px solid #999; margin-top:32px; font-size:14px; color:#444; }
+.sb-footer a { white-space: nowrap; } /* keep each footer link on one line (phone width) */
 .sb-btn { font:13.333px Arial,sans-serif; background:#efefef; color:#000; border:1px solid #767676; border-radius:3px; padding:1px 6px; min-height:0; box-shadow:none; display:inline-block; }
 .sandbox .sb-btn { font-family:Arial,sans-serif; }
 .sb-btn:hover:not(:disabled) { transform:none; background:#e5e5e5; }
