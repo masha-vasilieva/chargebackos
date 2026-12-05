@@ -7,6 +7,8 @@
 #
 # Exits 0 only if every suite passes with 0 failures, 0 errors and 0 skips.
 # A suite that cannot run (missing tool, tunnel down, 0 tests found) is a FAIL.
+# If staging healthz is not 200, the UI suite is not run and counts as a FAIL;
+# when the staging API process is not running, the summary says staging is asleep.
 # Full logs go to a temp folder printed at the end.
 #
 # Runs on Masha's Mac. Needs: Postgres 16 (Homebrew; started if not running),
@@ -187,19 +189,32 @@ if [ $STAGE = 1 ]; then
   fi
 
   header "B1 staging /api/healthz"
+  HC=""
   if [ $TUNNEL_OK = 1 ]; then
     HC="$(curl -s -o "$LOG_DIR/healthz.txt" -w '%{http_code}' --max-time 20 "http://localhost:$TUNNEL_PORT/api/healthz")"
     if [ "$HC" = 200 ]; then record "staging healthz" PASS "HTTP 200"
-    else record "staging healthz" FAIL "HTTP ${HC:-none}"; fi
+    else
+      # Usual cause: the Replit workspace slept or rebooted and its dev workflows
+      # did not start again (they never restart on their own). Say so plainly.
+      API_UP="$(ssh -o ConnectTimeout=15 replit 'pgrep -f "[.]pythonlibs/.*api-server/main.py" >/dev/null && echo yes || echo no' 2>/dev/null | tail -1)"
+      if [ "$API_UP" = no ]; then
+        record "staging healthz" FAIL "HTTP ${HC:-none}: staging is asleep (API not running after a workspace sleep/reboot); ask DevOps to restart the workflows via Replit Agent"
+      else
+        record "staging healthz" FAIL "HTTP ${HC:-none}"
+      fi
+    fi
   else
     record "staging healthz" FAIL "tunnel down"
   fi
 
   header "B2 e2e UI tests against staging"
-  if [ $TUNNEL_OK = 1 ]; then
-    run_playwright "e2e UI (staging)" ui "BASE_URL=http://localhost:$TUNNEL_PORT"
-  else
+  if [ $TUNNEL_OK != 1 ]; then
     record "e2e UI (staging)" FAIL "tunnel down"
+  elif [ "$HC" != 200 ]; then
+    # Running 29 browser tests against a dead staging only produces noise.
+    record "e2e UI (staging)" FAIL "not run: staging healthz is HTTP ${HC:-none}; fix staging, then rerun --stage"
+  else
+    run_playwright "e2e UI (staging)" ui "BASE_URL=http://localhost:$TUNNEL_PORT"
   fi
 
   if [ $STARTED_TUNNEL = 1 ]; then
