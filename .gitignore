@@ -61,6 +61,10 @@ Thumbs.db
 /e2e/test-results/
 /e2e/playwright-report/
 /e2e/blob-report/
+# Same reports when Playwright runs from the repo root (e.g. Replit Agent tasks)
+/test-results/
+/playwright-report/
+/blob-report/
 
 
 # Per-chat notes collected before archiving (merged into docs, then deleted)
