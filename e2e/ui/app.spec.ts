@@ -640,3 +640,44 @@ test.describe('phone-size screen', () => {
     expect(overflow).toBeLessThanOrEqual(1);
   });
 });
+
+// The plain copies crawlers read (src/content/pages/*.md, privacy-policy.md; seo-pages.mjs)
+// must say what the real page says. Every heading, paragraph and list item of each copy
+// has to appear in the rendered app (textContent, so text in closed <details> counts).
+// If this fails after a copy change on a page, update the .md copy to match.
+test.describe('plain page copies match the real pages', () => {
+  const APP = new URL('../../artifacts/chargeback-os/', import.meta.url);
+  const tsSrc = readFileSync(new URL('src/lib/mini-markdown.ts', APP), 'utf8');
+  const copies: Record<string, string> = {
+    '/': 'pages/home.md', '/example': 'pages/example.md', '/guide': 'pages/guide.md',
+    '/audit': 'pages/audit.md', '/privacy': 'privacy-policy.md',
+  };
+  const squash = (s: string) => s.replace(/\s+/g, '');
+  type Inline = { t: string; v: string };
+  type Block = { k: string; text?: string; inline?: Inline[]; items?: Inline[][]; head?: Inline[][]; rows?: Inline[][][] };
+  for (const [route, file] of Object.entries(copies)) {
+    test(`${route} copy (${file})`, async ({ page }) => {
+      const md = readFileSync(new URL(`src/content/${file}`, APP), 'utf8');
+      // Parse with the app's own parser, compiled in the page (same as e2e/unit).
+      const ts = await import('typescript');
+      const js = ts.transpileModule(tsSrc, { compilerOptions: { module: ts.ModuleKind.None, target: ts.ScriptTarget.ES2020 } }).outputText;
+      await page.goto(route);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      if (route === '/example') await expect(page.getByTestId('panel-example-cta')).toBeVisible();
+      const blocks: Block[] = await page.evaluate(([code, text]) => {
+        const exports: Record<string, unknown> = {};
+        new Function('exports', code)(exports);
+        return (exports.parseMarkdown as (s: string) => unknown)(text);
+      }, [js, md] as const) as Block[];
+      const real = squash(await page.evaluate(() => document.body.textContent ?? ''));
+      const plain = (parts: Inline[]) => parts.map(p => p.v).join('');
+      const lines = blocks.flatMap(b => b.text !== undefined ? [b.text]
+        : b.inline ? [plain(b.inline)]
+        : b.items ? b.items.map(plain)
+        : [...(b.head ?? []).map(plain), ...(b.rows ?? []).flat().map(plain)]);
+      expect(lines.length).toBeGreaterThan(4);
+      const missing = lines.filter(l => !real.includes(squash(l)));
+      expect(missing, `${file} lines not on ${route}`).toEqual([]);
+    });
+  }
+});

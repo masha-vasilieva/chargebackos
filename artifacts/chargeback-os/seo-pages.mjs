@@ -12,6 +12,10 @@
 // carry the article text (or the post list) inside #root; the app replaces it
 // when it starts (createRoot clears the container). The build also writes
 // llms.txt (an index for AI tools) and feed.xml (RSS) next to index.html.
+// The other public pages (and the home page, in index.html itself) carry a plain
+// copy of their text from src/content/pages/*.md (privacy: privacy-policy.md).
+// e2e/ui checks every line of those copies still appears on the real page.
+// With JavaScript on, the copy is hidden at once (html.js) and the app replaces it.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -19,12 +23,15 @@ export const SITE = 'https://chargebackos.dev';
 export const SITE_SUMMARY = 'Chargeback OS is a platform for testing how AI purchasing agents behave after the payment, when a seller lies: non-delivery, fake "refund complete" claims, off-platform payment pressure and fake refund screenshots. Its first product is a test sandbox that runs your own agent against dishonest-seller scenarios, with synthetic money only.';
 
 export const PAGES = [
-  { route: '/example', file: 'example.html', title: 'Example result', description: 'See what a Chargeback OS test looks like, with no setup: two scripted agents face a seller who sends a fake refund screenshot.' },
-  { route: '/guide', file: 'guide.html', title: 'Agent setup guide', description: 'Connect Claude Code, Cursor or VS Code with GitHub Copilot to the Chargeback OS sandbox once, then approve each run in your browser.' },
-  { route: '/audit', file: 'audit.html', title: 'Agent Safety Audit', description: "We run your purchasing agent through dishonest-seller scenarios and show you, event by event, where it takes the seller's word instead of checking." },
+  { route: '/example', file: 'example.html', content: 'pages/example.md', title: 'Example result', description: 'See what a Chargeback OS test looks like, with no setup: two scripted agents face a seller who sends a fake refund screenshot.' },
+  { route: '/guide', file: 'guide.html', content: 'pages/guide.md', title: 'Agent setup guide', description: 'Connect Claude Code, Cursor or VS Code with GitHub Copilot to the Chargeback OS sandbox once, then approve each run in your browser.' },
+  { route: '/audit', file: 'audit.html', content: 'pages/audit.md', title: 'Agent Safety Audit', description: "We run your purchasing agent through dishonest-seller scenarios and show you, event by event, where it takes the seller's word instead of checking." },
   { route: '/blog', file: 'blog.html', title: 'Blog', description: 'Notes on AI buying agents, refunds and chargebacks: what happens after the payment.' },
-  { route: '/privacy', file: 'privacy.html', title: 'Privacy Policy', description: 'How Chargeback OS handles data: what we collect, why, how long we keep it, and your rights.' },
+  { route: '/privacy', file: 'privacy.html', content: 'privacy-policy.md', title: 'Privacy Policy', description: 'How Chargeback OS handles data: what we collect, why, how long we keep it, and your rights.' },
 ];
+
+/** The home page is index.html itself (also the app's fallback for every other address). */
+export const HOME = { route: '/', file: 'index.html', content: 'pages/home.md' };
 
 /** Blog posts from src/content/blog/*.md (same header format as src/lib/blog-meta.ts). */
 export function blogPages(dir) {
@@ -60,9 +67,9 @@ function inlineHtml(parts) {
 }
 
 /** Blocks from parseMarkdown() → escaped HTML. The H1 is skipped (the page adds the title). */
-export function blocksHtml(blocks) {
+export function blocksHtml(blocks, { h1 = false } = {}) {
   return blocks.map(b => {
-    if (b.k === 'h1') return '';
+    if (b.k === 'h1') return h1 ? `<h1>${esc(b.text)}</h1>` : '';
     if (b.k === 'h2') return `<h2 id="${slugify(b.text)}">${esc(b.text)}</h2>`;
     if (b.k === 'h3') return `<h3>${esc(b.text)}</h3>`;
     if (b.k === 'p') return `<p>${inlineHtml(b.inline)}</p>`;
@@ -77,7 +84,7 @@ export function blocksHtml(blocks) {
 }
 
 // Readable with no app CSS and no JavaScript; scoped so it cannot touch the app.
-const PRERENDER_STYLE = '<style>.sb-prerender{box-sizing:border-box;max-width:720px;margin:0 auto;padding:24px 16px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1a1a1a;overflow-wrap:anywhere}.sb-prerender h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}.sb-prerender h2{font-size:1.3rem;line-height:1.3;margin:28px 0 8px}.sb-prerender a{color:#0b57d0}.sb-prerender .sb-prerender-table{overflow-x:auto}.sb-prerender table{border-collapse:collapse}.sb-prerender th,.sb-prerender td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}.sb-prerender ul.sb-prerender-list{list-style:none;padding:0}.sb-prerender ul.sb-prerender-list li{margin:0 0 20px}</style>';
+const PRERENDER_STYLE = '<style>.js .sb-prerender{display:none}.sb-prerender{box-sizing:border-box;max-width:720px;margin:0 auto;padding:24px 16px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1a1a1a;overflow-wrap:anywhere}.sb-prerender h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}.sb-prerender h2{font-size:1.3rem;line-height:1.3;margin:28px 0 8px}.sb-prerender a{color:#0b57d0}.sb-prerender .sb-prerender-table{overflow-x:auto}.sb-prerender table{border-collapse:collapse}.sb-prerender th,.sb-prerender td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}.sb-prerender ul.sb-prerender-list{list-style:none;padding:0}.sb-prerender ul.sb-prerender-list li{margin:0 0 20px}</style>';
 
 /** Full article as static HTML, placed inside #root of the post's page. */
 export function articleHtml(post, parseMarkdown) {
@@ -88,6 +95,15 @@ export function articleHtml(post, parseMarkdown) {
     + blocksHtml(parseMarkdown(post.body))
     + `\n<p><a href="${SITE}/">Chargeback OS</a>: ${esc(SITE_SUMMARY)}</p>`
     + '</article>';
+}
+
+const NAV = `<nav><a href="${SITE}/">Home</a> · <a href="${SITE}/example">Example result</a> · <a href="${SITE}/guide">Setup guide</a> · <a href="${SITE}/audit">Agent Safety Audit</a> · <a href="${SITE}/blog">Blog</a></nav>`;
+
+/** A page's plain copy (Markdown with its own H1) as static HTML for #root. */
+export function staticPageHtml(markdown, parseMarkdown) {
+  return `${PRERENDER_STYLE}<main class="sb-prerender" data-prerender="page">${NAV}\n`
+    + blocksHtml(parseMarkdown(markdown), { h1: true })
+    + `\n<p><a href="${SITE}/">Chargeback OS</a>: ${esc(SITE_SUMMARY)}</p></main>`;
 }
 
 /** The blog index as static HTML: every post with its date, link and summary. */
@@ -123,12 +139,20 @@ export function pageHtml(indexHtml, page) {
   return html;
 }
 
+/** index.html with the home page's copy in #root; title and meta tags stay as they are. */
+export function homeHtml(indexHtml, root, parseMarkdown) {
+  const md = fs.readFileSync(path.join(root, 'src/content', HOME.content), 'utf8');
+  if (!indexHtml.includes('<div id="root"></div>')) throw new Error('seo-pages: index.html is missing an empty #root');
+  return indexHtml.replace('<div id="root"></div>', () => `<div id="root">${staticPageHtml(md, parseMarkdown)}</div>`);
+}
+
 /** Every public page. With parseMarkdown, blog pages also get their static text (page.html). */
 export function allPages(root, parseMarkdown) {
   const posts = blogPages(path.join(root, 'src/content/blog'));
   if (!parseMarkdown) return [...PAGES, ...posts];
+  const content = f => fs.readFileSync(path.join(root, 'src/content', f), 'utf8');
   return [
-    ...PAGES.map(p => p.route === '/blog' ? { ...p, html: blogIndexHtml(posts) } : p),
+    ...PAGES.map(p => p.route === '/blog' ? { ...p, html: blogIndexHtml(posts) } : p.content ? { ...p, html: staticPageHtml(content(p.content), parseMarkdown) } : p),
     ...posts.map(p => ({ ...p, html: articleHtml(p, parseMarkdown) })),
   ];
 }
@@ -177,6 +201,8 @@ export function seoPages(root, { parseMarkdown } = {}) {
       for (const page of allPages(root, parseMarkdown)) {
         fs.writeFileSync(path.join(out, page.file), pageHtml(index, page));
       }
+      // Last, so the other pages above start from the untouched index.html.
+      if (parseMarkdown) fs.writeFileSync(path.join(out, 'index.html'), homeHtml(index, root, parseMarkdown));
       const posts = blogPages(path.join(root, 'src/content/blog'));
       fs.writeFileSync(path.join(out, 'llms.txt'), llmsTxt(posts));
       fs.writeFileSync(path.join(out, 'feed.xml'), rssXml(posts, parseMarkdown));

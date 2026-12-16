@@ -112,10 +112,33 @@ test('the blog index page lists every post with its link and summary in the HTML
   assert.deepEqual([...order].sort((a, b) => a - b), byDate);
 });
 
-test('other pages keep an empty #root (the app renders them)', () => {
-  for (const page of allPages(root, parseMarkdown).filter(p => !p.route.startsWith('/blog'))) {
-    assert.ok(pageHtml(index, page).includes('<div id="root"></div>'), page.route);
+test('every other public page, and the home page, carries its own copy in the HTML', async () => {
+  const { homeHtml, HOME, PAGES } = await import('../seo-pages.mjs');
+  const withText = allPages(root, parseMarkdown);
+  const expectH1 = { '/example': 'What a test looks like', '/guide': 'Connect once. Choose each run.', '/audit': 'Agent Safety Audit', '/privacy': 'Privacy Policy' };
+  for (const page of withText.filter(p => !p.route.startsWith('/blog'))) {
+    const body = rootContent(pageHtml(index, page));
+    assert.ok(body.includes('data-prerender="page"'), page.route);
+    assert.ok(body.includes(`<h1>${expectH1[page.route]}</h1>`), `${page.route} H1`);
+    assert.equal((body.match(/<h1>/g) || []).length, 1, `${page.route} has one H1`);
+    assert.ok(body.length > 1200, `${page.route} has real text (${body.length})`);
+    assert.ok(!/<script/i.test(body) && !/href="\//.test(body), page.route);
   }
+  assert.ok(PAGES.every(p => p.route === '/blog' || p.content), 'every public page has a copy');
+  const home = homeHtml(index, root, parseMarkdown);
+  const body = rootContent(home);
+  assert.ok(body.includes('<h1>Agents can transact. Buyers need the evidence.</h1>'));
+  assert.ok(body.includes('Experiment boundaries'));
+  // Home keeps the site-wide title, description and canonical.
+  assert.equal(home.replace(/<div id="root">[\s\S]*<\/div>(\s*<script type="module")/, '<div id="root"></div>$1'), index);
+  assert.equal(HOME.route, '/');
+});
+
+test('with JavaScript on, the plain copy is hidden at once (html.js); without it, it shows', () => {
+  assert.ok(index.includes('<script>document.documentElement.classList.add("js");</script>'));
+  assert.ok(index.indexOf('classList.add("js")') < index.indexOf('<div id="root">'));
+  const html = pageHtml(index, allPages(root, parseMarkdown).find(p => p.route === '/audit'));
+  assert.ok(html.includes('.js .sb-prerender{display:none}'));
 });
 
 test('article text is HTML-escaped; unsafe link targets never become links', () => {
@@ -160,8 +183,8 @@ test('feed.xml is RSS 2.0 with one item per post, each with its full text', () =
 
 test('the build writes llms.txt, feed.xml and blog pages with their text; robots.txt lets crawlers read them', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'seo-text-'));
-  mkdirSync(path.join(tmp, 'src/content'), { recursive: true });
-  cpSync(path.join(root, 'src/content/blog'), path.join(tmp, 'src/content/blog'), { recursive: true });
+  mkdirSync(path.join(tmp, 'src'), { recursive: true });
+  cpSync(path.join(root, 'src/content'), path.join(tmp, 'src/content'), { recursive: true });
   mkdirSync(path.join(tmp, 'dist/public'), { recursive: true });
   copyFileSync(path.join(root, 'index.html'), path.join(tmp, 'dist/public/index.html'));
   const plugin = seoPages(tmp, { parseMarkdown });
@@ -172,7 +195,10 @@ test('the build writes llms.txt, feed.xml and blog pages with their text; robots
   assert.ok(out('feed.xml').includes('<rss version="2.0"'));
   for (const post of posts) assert.ok(out(post.file).includes('data-prerender="blog-post"'), post.file);
   assert.ok(out('blog.html').includes('data-prerender="blog-index"'));
-  assert.ok(out('example.html').includes('<div id="root"></div>'));
+  for (const f of ['example.html', 'guide.html', 'audit.html', 'privacy.html', 'index.html']) assert.ok(out(f).includes('data-prerender="page"'), f);
+  // Other pages are built from the original index.html, not from the home copy.
+  assert.equal((out('audit.html').match(/data-prerender/g) || []).length, 1);
+  assert.ok(!out('audit.html').includes('Agents can transact'));
   // index.html points feed readers at the feed.
   assert.ok(index.includes('<link rel="alternate" type="application/rss+xml" title="Chargeback OS blog" href="https://chargebackos.dev/feed.xml" />'));
   const robots = readFileSync(path.join(root, 'public/robots.txt'), 'utf8');

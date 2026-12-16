@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import { test, expect } from '@playwright/test';
 // @ts-expect-error plain ES module without type declarations
-import { allPages, pageHtml } from '../../artifacts/chargeback-os/seo-pages.mjs';
+import { allPages, pageHtml, homeHtml } from '../../artifacts/chargeback-os/seo-pages.mjs';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../artifacts/chargeback-os');
 const src = readFileSync(path.join(APP, 'src/lib/mini-markdown.ts'), 'utf8');
@@ -19,15 +19,16 @@ const index = readFileSync(path.join(APP, 'index.html'), 'utf8');
 type Page = { route: string; title: string; html?: string };
 const pages: Page[] = allPages(APP, mod.exports.parseMarkdown);
 const ORIGIN = 'http://prerender.test';
-const blog = pages.filter(p => p.route.startsWith('/blog'));
-const sample = ['/blog', '/blog/card-push-stablecoin-what-agent-can-claw-back', '/blog/mastercard-agent-probability-score'];
+const served = new Map<string, string>(pages.map(p => [p.route, pageHtml(index, p)]));
+served.set('/', homeHtml(index, APP, mod.exports.parseMarkdown));
+const sample = ['/', '/example', '/guide', '/audit', '/privacy', '/blog', '/blog/card-push-stablecoin-what-agent-can-claw-back', '/blog/mastercard-agent-probability-score'];
 
 test.use({ javaScriptEnabled: false });
 
 test.beforeEach(async ({ page }) => {
   await page.route(`${ORIGIN}/**`, route => {
-    const p = blog.find(x => x.route === new URL(route.request().url()).pathname);
-    return p ? route.fulfill({ contentType: 'text/html', body: pageHtml(index, p) }) : route.fulfill({ status: 404, body: '' });
+    const body = served.get(new URL(route.request().url()).pathname);
+    return body ? route.fulfill({ contentType: 'text/html', body }) : route.fulfill({ status: 404, body: '' });
   });
 });
 
@@ -56,10 +57,21 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 800 }], ['pho
         const h1Box = (await h1.boundingBox())!;
         expect(h1Box.width).toBeLessThanOrEqual(box.width);
         expect(h1Box.height).toBeGreaterThan(20);
-        expect((await main.innerText()).length).toBeGreaterThan(route === '/blog' ? 1000 : 2500);
+        expect((await main.innerText()).length).toBeGreaterThan(route.startsWith('/blog/') ? 2500 : 900);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(overflow).toBeLessThanOrEqual(1);
       });
     }
   });
 }
+
+test.describe('JavaScript on', () => {
+  test.use({ javaScriptEnabled: true });
+  test('the plain copy is hidden at once, so the app never flashes it', async ({ page }) => {
+    for (const route of ['/', '/audit', '/blog/mastercard-agent-probability-score']) {
+      await page.goto(ORIGIN + route);
+      await expect(page.locator('[data-prerender]')).toBeHidden();
+      expect(await page.evaluate(() => document.documentElement.classList.contains('js'))).toBe(true);
+    }
+  });
+});
