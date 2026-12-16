@@ -1,5 +1,6 @@
 ---
 title: Mastercard can now estimate whether an agent made a purchase. That's a different question from whether the purchase went right.
+seo_title: Mastercard's agent score and purchases gone wrong
 date: 2026-12-11
 summary: Mastercard's new Agent Pay score estimates whether an agent made a purchase. Disputes start with what happens after.
 ---

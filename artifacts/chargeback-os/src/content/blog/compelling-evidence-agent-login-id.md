@@ -1,5 +1,6 @@
 ---
 title: From 24 October, an AI agent's login ID can count as evidence against a fraud claim
+seo_title: Visa: AI agent login IDs as fraud dispute evidence
 date: 2026-11-20
 summary: Since 24 October 2026, Visa's fraud-dispute evidence rules accept an agent provider's login ID and prior purchases at other merchants.
 ---

@@ -9,7 +9,7 @@ export default function BlogPostPage() {
   const [, params] = useRoute('/blog/:slug');
   const post = posts.find(p => p.slug === params?.slug);
   if (!post) return <NotFound />;
-  return <SandboxShell title={post.title} description={post.summary || undefined}>
+  return <SandboxShell title={post.seoTitle || post.title} description={post.summary || undefined}>
     <article className="sb-blog-post" data-testid="page-blog-post">
       <p><Link href="/blog" data-testid="link-blog-back">All posts</Link></p>
       <h1>{post.title}</h1>

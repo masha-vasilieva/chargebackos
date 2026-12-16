@@ -1,5 +1,6 @@
 ---
 title: Agent approvals got stronger this week. What happens after them still isn't recorded.
+seo_title: Agent approvals don't record what happens after
 date: 2026-12-04
 summary: ChatGPT Wallet reached Plus, and Korea plans approval records kept outside the agent. Both cover the moment of payment, not what came after.
 ---

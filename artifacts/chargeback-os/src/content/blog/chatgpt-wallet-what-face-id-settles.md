@@ -1,5 +1,6 @@
 ---
 title: ChatGPT Wallet approves every purchase with Face ID. Here's what that settles, and what it doesn't.
+seo_title: ChatGPT Wallet and Face ID: what it settles
 date: 2026-11-25
 summary: ChatGPT Wallet's per-purchase Face ID settles authorization. Delivery, item quality and refunds are still open.
 ---

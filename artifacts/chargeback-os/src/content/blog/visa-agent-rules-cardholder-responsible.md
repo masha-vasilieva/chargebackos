@@ -1,5 +1,6 @@
 ---
 title: Visa's new agent rules make the cardholder answer for the agent. Here is what that means for disputes.
+seo_title: Visa agent rules: cardholders answer for agents
 date: 2026-11-19
 summary: Visa's agent rules make the cardholder answer for the agent's purchases, and add no new dispute path for agent mistakes.
 ---

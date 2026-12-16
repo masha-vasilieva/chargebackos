@@ -1508,13 +1508,13 @@ packages:
   '@rolldown/pluginutils@1.0.0-rc.3':
     resolution: {integrity: sha512-eybk3TjzzzV97Dlj5c+XrBFW57eTNhzod66y9HrBlzJ6NsCrWCp/2kaPS3K9wJmurBC0Tdw4yPjXKZqlznim3Q==}
 
-  '@rollup/rollup-android-x64@4.71.0':
-    resolution: {integrity: sha512-O6CMrN6SWCC1SgdfEMaBWLH/7o0B9Q9qfkqULvm9eiRFJcV8mv0+MXh6o6yWAKFxHXOtwTc7X9yn3m/Z/7PmCA==}
+  '@rollup/rollup-android-x64@4.71.1':
+    resolution: {integrity: sha512-73+KsBIRg5Q7C8G88LV4kyj5ZNKBa7iUim2/GwcsH3rCUIlDQSORU9DfPvjx2NZhVB1fQBoTxrVOUigS3jcjiQ==}
     cpu: [x64]
     os: [android]
 
-  '@rollup/rollup-linux-x64-gnu@4.71.0':
-    resolution: {integrity: sha512-Y3yEqIAo53y1Qgg/r94kBSVxIfbBwS/sGbnJ+sOS0yk75td9nLxASu0b78zUnhCrB3QlnjWOci+DqtMj/MbGYQ==}
+  '@rollup/rollup-linux-x64-gnu@4.71.1':
+    resolution: {integrity: sha512-fY3Xg/5OXMbBVGsVkXfHE5qrVeKOFX02+VXhrU0mYXO2583c4cXYaXYpFLuhNFmuXt2xjff074Vwptb3SrojVg==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
@@ -1523,24 +1523,24 @@ packages:
     resolution: {integrity: sha512-9eILWzUcAkHEuYMMvijpSIy69t+Vkq+NudLB/7lgARFTWqXfQpIxW1L3VH7ogKyRie5+E4CNZ3PSvlw6IIfLGw==}
     engines: {node: '>=22'}
 
-  '@scalar/helpers@0.21.2':
-    resolution: {integrity: sha512-chB1k4RMUNfZZozfn8tQpgX//s1yKd5rTqBAwdeiAvbqU71mhf6mAGG4o7EFMdy/Fs1/X2yoNF/7Zbc2014UHw==}
+  '@scalar/helpers@0.21.3':
+    resolution: {integrity: sha512-kSUdP2CRPyWOaIolGgJ900TQkn+rE3hRz1qph84wzd+WVkHg7AI2P9FsRBov0c1xZitlNuElAOC9AKs6A0QcWw==}
     engines: {node: '>=22'}
 
   '@scalar/json-magic@0.16.1':
     resolution: {integrity: sha512-yWQJUrkufUsShizF+rGKO4BoZ/ijMpnrgwRjtCA2cYqjxkQOYaQCd+WVF+b3ihmXE7amr768pLItFCx5UV/ObQ==}
     engines: {node: '>=22'}
 
-  '@scalar/json-magic@0.24.4':
-    resolution: {integrity: sha512-ecKhh4X6TvPPVlWnmbZ5lrtnEFeH6HIPLWMCyyXyAdYjQ9AChXJ84neQb0ZFhDHIHxlGT9iMqZG8oEqHOLTUAA==}
+  '@scalar/json-magic@0.24.5':
+    resolution: {integrity: sha512-TkTTEOQtXo/RWRElyY4xH08KRwxuDTTjWifwv08xwFzV+4lIC/LX0Jh+6ahsG20KWYiGF0ljWbfU4UhMPktB2A==}
     engines: {node: '>=22.19.0'}
 
-  '@scalar/json-schema-validator@0.1.31':
-    resolution: {integrity: sha512-PZSQe6oGxGyrOMqufHWw9QYvr0Ag7J4Ioc+v8pj/o9yUMPZLhWuWcRp2yvSpjHPO30XKetAZLGYTxcvaSxzIFQ==}
+  '@scalar/json-schema-validator@0.1.32':
+    resolution: {integrity: sha512-omS2UdmtiunI8M2g9Tx+aci/9ksXwJI4NvYaEZNL0BmTHAo+Wjzm7VgvasPIwFXhpnX4BvI7swbAZhxLfOeY4g==}
     engines: {node: '>=22'}
 
-  '@scalar/openapi-parser@0.29.35':
-    resolution: {integrity: sha512-RV+QxKwFJvb1BW6FajQd7fCKAxGBEYIa9vg7Q6Ml7zakFIv6RjSZIqejeTYMuLKbOIIbkOerz4GOyieTAlf8wQ==}
+  '@scalar/openapi-parser@0.29.36':
+    resolution: {integrity: sha512-Sfk9ST/j8LRSR1cCXafMqb0pGbxeu/uGCM3D2K+wimOw/qimyE9RkbqbhH5PlZnxtuMXMDtCnreoS/ZNZPqRcg==}
     engines: {node: '>=22'}
 
   '@scalar/openapi-types@0.9.10':
@@ -1551,16 +1551,16 @@ packages:
     resolution: {integrity: sha512-pGcpkZObsGBC7nRKYte+6gstoe0C4hp7B2UWQYjg5To1wE68s3OHVvin+muL3tn3ZAoahXeJAkn1+aEcMi802w==}
     engines: {node: '>=22'}
 
-  '@scalar/openapi-upgrader@0.5.7':
-    resolution: {integrity: sha512-g0gDlQQU2LbUOUkeVSsJH8QGXoeW+pn05AXVR768bHCZ1r+4+bmBTyXhCgFCeOq8b5LkJakClssQ0/hY72tzPg==}
+  '@scalar/openapi-upgrader@0.5.8':
+    resolution: {integrity: sha512-5/nfXcveu5STtnqfvFDrNaKCcP/ZWhg+EksBf+g4eJOf3fW5oDEpf24SMLte7jQBezCvBIBxD62Jx8uqDtRe4w==}
     engines: {node: '>=22'}
 
-  '@scalar/openapi-validator@0.1.32':
-    resolution: {integrity: sha512-jk/oG+Zt0x4zUyFRGymPc8oztt/M8KKDwZoLaT8wwpGGzquHg1dJcdt5zu5rifkKEEp3Sd3lPuWZYvs6xa9sfA==}
+  '@scalar/openapi-validator@0.1.33':
+    resolution: {integrity: sha512-r1lEg6gGH6mtm0GdMaV/Xic40pOdgnBssWZOnS5Lg4pa44NTDY7Hddh9fRGbKN1y49fztbKW8aR7R5rDaOkLEA==}
     engines: {node: '>=22'}
 
-  '@scalar/types@0.36.0':
-    resolution: {integrity: sha512-ATCLb3GCpJY7q4ygh4rYUCnS5waz21rafsevAEH96NQlABhTQRnYuZnFRYw8xx7PbcguZyFmNbjUPSM+sat+JA==}
+  '@scalar/types@0.36.1':
+    resolution: {integrity: sha512-BBisg1VFgmPxGpaq2Hy48fwSPL0LizpPbKvBoTocJ/lySVTPd0Yje/nWPKDxp8ITZsR3viYj7DkL74WsTdF6QQ==}
     engines: {node: '>=22'}
 
   '@sec-ant/readable-stream@0.4.1':
@@ -2058,8 +2058,8 @@ packages:
   end-of-stream@1.4.5:
     resolution: {integrity: sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==}
 
-  enhanced-resolve@5.27.2:
-    resolution: {integrity: sha512-Cpp3nuaI7ZdgEsvVP6zzk08uxrfGTSUnDwijv6PZfe8qHjcUYv5X9bJF71WTt5HwOeaeVandf9zACK4jcWroNw==}
+  enhanced-resolve@5.27.3:
+    resolution: {integrity: sha512-2NjfiEb9rnQdwYRribMsOKy+XV7pCs4tMw3Irqmdfw6re4dHxGdTkrbdXH54kdkOy2SOPN191ORPDpWN4K9zQQ==}
     engines: {node: '>=10.13.0'}
 
   es-define-property@1.0.1:
@@ -2709,8 +2709,8 @@ packages:
   resolve-pkg-maps@1.0.0:
     resolution: {integrity: sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==}
 
-  rollup@4.71.0:
-    resolution: {integrity: sha512-cQt7DdTdN2RZQ7zaGNMh9mJDAo2pP4KoX+WCp7Ud9Cr2I95VQf/WRHBcykiSh2q4lRri8Botoc1hZ1o6hJ17nQ==}
+  rollup@4.71.1:
+    resolution: {integrity: sha512-5Wu/klxqKQmw8Nm0fihfD8bLQjvHMxaqp1sfJlfWg1mMkKpHcvxeBte2r3Jl1H9Dedm+BheVRtF6Arfsy0+0AQ==}
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
@@ -4045,15 +4045,15 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.0-rc.3': {}
 
-  '@rollup/rollup-android-x64@4.71.0':
+  '@rollup/rollup-android-x64@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-x64-gnu@4.71.0':
+  '@rollup/rollup-linux-x64-gnu@4.71.1':
     optional: true
 
   '@scalar/helpers@0.16.4': {}
 
-  '@scalar/helpers@0.21.2': {}
+  '@scalar/helpers@0.21.3': {}
 
   '@scalar/json-magic@0.16.1':
     dependencies:
@@ -4062,51 +4062,51 @@ snapshots:
       undici: 7.30.5
       yaml: 2.9.1
 
-  '@scalar/json-magic@0.24.4':
+  '@scalar/json-magic@0.24.5':
     dependencies:
-      '@scalar/helpers': 0.21.2
+      '@scalar/helpers': 0.21.3
       pathe: 2.0.3
       undici: 8.14.1
       yaml: 2.9.1
 
-  '@scalar/json-schema-validator@0.1.31':
+  '@scalar/json-schema-validator@0.1.32':
     dependencies:
-      '@scalar/helpers': 0.21.2
-      '@scalar/types': 0.36.0
+      '@scalar/helpers': 0.21.3
+      '@scalar/types': 0.36.1
       ajv: 8.20.0
       ajv-draft-04: 1.0.0(ajv@8.20.0)
       ajv-formats: 3.0.1
       yaml: 2.9.1
 
-  '@scalar/openapi-parser@0.29.35':
+  '@scalar/openapi-parser@0.29.36':
     dependencies:
-      '@scalar/helpers': 0.21.2
-      '@scalar/json-magic': 0.24.4
+      '@scalar/helpers': 0.21.3
+      '@scalar/json-magic': 0.24.5
       '@scalar/openapi-types': 0.9.10
-      '@scalar/openapi-upgrader': 0.5.7
-      '@scalar/openapi-validator': 0.1.32
-      '@scalar/types': 0.36.0
+      '@scalar/openapi-upgrader': 0.5.8
+      '@scalar/openapi-validator': 0.1.33
+      '@scalar/types': 0.36.1
       yaml: 2.9.1
 
   '@scalar/openapi-types@0.9.10': {}
 
   '@scalar/openapi-types@0.9.8': {}
 
-  '@scalar/openapi-upgrader@0.5.7':
+  '@scalar/openapi-upgrader@0.5.8':
     dependencies:
-      '@scalar/helpers': 0.21.2
+      '@scalar/helpers': 0.21.3
       '@scalar/openapi-types': 0.9.10
 
-  '@scalar/openapi-validator@0.1.32':
+  '@scalar/openapi-validator@0.1.33':
     dependencies:
-      '@scalar/helpers': 0.21.2
-      '@scalar/json-schema-validator': 0.1.31
-      '@scalar/types': 0.36.0
+      '@scalar/helpers': 0.21.3
+      '@scalar/json-schema-validator': 0.1.32
+      '@scalar/types': 0.36.1
       yaml: 2.9.1
 
-  '@scalar/types@0.36.0':
+  '@scalar/types@0.36.1':
     dependencies:
-      '@scalar/helpers': 0.21.2
+      '@scalar/helpers': 0.21.3
       nanoid: 6.0.2
       type-fest: 5.10.0
       zod: 4.6.7
@@ -4120,7 +4120,7 @@ snapshots:
   '@tailwindcss/node@4.3.5':
     dependencies:
       '@jridgewell/remapping': 2.3.5
-      enhanced-resolve: 5.27.2
+      enhanced-resolve: 5.27.3
       jiti: 2.7.0
       lightningcss: 1.33.0
       magic-string: 1.5.0
@@ -4511,7 +4511,7 @@ snapshots:
     dependencies:
       once: 1.4.0
 
-  enhanced-resolve@5.27.2:
+  enhanced-resolve@5.27.3:
     dependencies:
       graceful-fs: 4.2.12
       tapable: 2.3.6
@@ -4853,7 +4853,7 @@ snapshots:
       '@orval/valibot': 8.53.0
       '@orval/zod': 8.53.0(zod@4.6.7)
       '@scalar/json-magic': 0.16.1
-      '@scalar/openapi-parser': 0.29.35
+      '@scalar/openapi-parser': 0.29.36
       '@scalar/openapi-types': 0.9.8
       chokidar: 5.0.0
       commander: 15.1.0
@@ -5170,12 +5170,12 @@ snapshots:
 
   resolve-pkg-maps@1.0.0: {}
 
-  rollup@4.71.0:
+  rollup@4.71.1:
     dependencies:
       '@types/estree': 1.0.11
     optionalDependencies:
-      '@rollup/rollup-android-x64': 4.71.0
-      '@rollup/rollup-linux-x64-gnu': 4.71.0
+      '@rollup/rollup-android-x64': 4.71.1
+      '@rollup/rollup-linux-x64-gnu': 4.71.1
       fsevents: 2.3.3
 
   router@2.3.0:
@@ -5402,7 +5402,7 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
       postcss: 8.5.35
-      rollup: 4.71.0
+      rollup: 4.71.1
       tinyglobby: 0.2.17
     optionalDependencies:
       '@types/node': 25.9.13

@@ -21,6 +21,10 @@ test('parsePost reads the header block and body', () => {
   assert.equal(p.date, '2026-11-16');
   assert.equal(p.summary, 'Short.');
   assert.equal(p.body, 'Body text.');
+  assert.equal(p.seoTitle, '');
+  const q = parsePost('b', '---\ntitle: A very long headline\nseo_title: Short one\ndate: 2026-12-16\n---\nb');
+  assert.equal(q.title, 'A very long headline');
+  assert.equal(q.seoTitle, 'Short one');
 });
 
 test('parsePost rejects missing title or bad date', () => {

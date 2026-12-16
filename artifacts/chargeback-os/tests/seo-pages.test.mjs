@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, copyFileSync, readdirSync, cpSync } from 'node:fs';
 import os from 'node:os';
-import { allPages, pageHtml, seoPages, SITE } from '../seo-pages.mjs';
+import { allPages, pageHtml, seoPages, SITE, pageTitle, pageJsonLd, jsonLdScript, TITLE_MAX } from '../seo-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const index = readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -15,16 +15,67 @@ const meta = (html, attr, name) => new RegExp(`<meta ${attr}="${name}" content="
 test('every public page gets its own title, description, Open Graph and canonical tags', () => {
   for (const page of pages) {
     const html = pageHtml(index, page);
-    assert.match(html, new RegExp(`<title>${page.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/"/g, '&quot;')} · Chargeback OS</title>`));
+    assert.equal(/<title>([^<]*)<\/title>/.exec(html)[1], pageTitle(page.seoTitle || page.title).replace(/&/g, '&amp;').replace(/"/g, '&quot;'), page.route);
     assert.ok(meta(html, 'property', 'og:title').startsWith(page.title.replace(/"/g, '&quot;')), page.route);
     assert.equal(meta(html, 'property', 'og:url'), SITE + page.route);
     assert.match(html, new RegExp(`<link rel="canonical" href="${SITE}${page.route}"`));
     assert.ok(meta(html, 'name', 'description').length > 40, `${page.route} has a real description`);
     assert.notEqual(meta(html, 'property', 'og:description'), meta(index, 'property', 'og:description'), page.route);
-    // The app itself is unchanged.
+    // The app itself is unchanged; the only new script is this page's structured data.
     assert.ok(html.includes('<div id="root"></div>'));
-    assert.equal(html.match(/<script/g).length, index.match(/<script/g).length);
+    assert.equal(html.match(/<script/g).length, index.match(/<script/g).length + 1);
+    assert.equal(html.match(/<script type="application\/ld\+json">/g).length, index.match(/<script type="application\/ld\+json">/g).length + 1);
   }
+});
+
+// Semrush site audit, 2026-12-16: 11 post titles ran 88-143 characters and Google
+// cuts titles at about 70. Long headlines now carry a short seo_title in their header.
+test('every page title fits in search results (70 characters or fewer)', () => {
+  for (const page of pages) {
+    const t = pageTitle(page.seoTitle || page.title);
+    assert.ok(t.length <= TITLE_MAX, `${page.route}: "${t}" is ${t.length} characters; add a shorter seo_title`);
+  }
+  assert.equal(pageTitle('Blog'), 'Blog · Chargeback OS');
+  const long = 'x'.repeat(60);
+  assert.equal(pageTitle(long), long, 'a title that would not fit drops the site name');
+  // The headline itself stays on the page and in link previews.
+  const post = pages.find(p => p.seoTitle);
+  assert.ok(post, 'at least one post uses seo_title');
+  const html = pageHtml(index, post);
+  assert.ok(meta(html, 'property', 'og:title').startsWith(post.title.replace(/"/g, '&quot;')));
+});
+
+// Semrush site audit, 2026-12-16: no page had structured data (Markup: n/a).
+test('every page carries schema.org structured data; posts are BlogPostings', () => {
+  const ld = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const site = ld(index);
+  assert.equal(site.length, 1);
+  const types = site[0]['@graph'].map(n => n['@type']);
+  assert.deepEqual(types, ['Organization', 'WebSite']);
+  assert.equal(site[0]['@graph'][0]['@id'], `${SITE}/#organization`);
+  for (const page of pages) {
+    const all = ld(pageHtml(index, page));
+    assert.equal(all.length, 2, page.route);
+    const own = all[1];
+    assert.equal(own['@context'], 'https://schema.org');
+    assert.equal(own.url, SITE + page.route, page.route);
+    assert.ok(own.description.length > 40, page.route);
+    if (page.type === 'article') {
+      assert.equal(own['@type'], 'BlogPosting', page.route);
+      assert.equal(own.headline, page.title);
+      assert.match(own.datePublished, /^\d{4}-\d{2}-\d{2}$/, page.route);
+      assert.equal(own.publisher['@id'], `${SITE}/#organization`);
+    } else {
+      assert.equal(own['@type'], page.route === '/blog' ? 'Blog' : 'WebPage', page.route);
+    }
+  }
+});
+
+test('structured data cannot break out of its script tag', () => {
+  const s = jsonLdScript(pageJsonLd({ route: '/x', title: 'a </script><script>alert(1)</script>', description: 'd' }));
+  assert.equal(s.match(/<\/script>/g).length, 1);
+  assert.ok(!s.includes('<script>alert'));
+  assert.equal(JSON.parse(s.replace(/^<script[^>]*>|<\/script>$/g, '')).name, 'a </script><script>alert(1)</script>');
 });
 
 test('blog posts are articles with their own summary; files are flat (no sub-folders)', () => {
@@ -91,9 +142,9 @@ test('every blog post page carries its full article text in the HTML (no JavaScr
       }
     }
     assert.ok(body.length > 2000, `${post.route} has real article text (${body.length} chars)`);
-    // Text only: no scripts added, the app's own script tags are unchanged.
+    // Text only: no scripts in the copy; the head gains only the post's structured data.
     assert.ok(!/<script/i.test(body), post.route);
-    assert.equal(html.match(/<script/g).length, index.match(/<script/g).length);
+    assert.equal(html.match(/<script(?! type="application\/ld\+json")/g).length, index.match(/<script(?! type="application\/ld\+json")/g).length);
     // In-site links are absolute, so they work for a crawler reading the file anywhere.
     assert.ok(!/href="\//.test(body), `${post.route} has no relative links`);
   }

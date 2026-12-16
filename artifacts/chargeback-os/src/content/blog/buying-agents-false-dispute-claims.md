@@ -1,5 +1,6 @@
 ---
 title: Buying agents will make dispute claims too. Will they be true?
+seo_title: Will AI buying agents file true dispute claims?
 date: 2026-12-15
 summary: Buying agents can produce false 'not received' and 'not refunded' claims without meaning to. Here is how to avoid it.
 ---

@@ -1,5 +1,6 @@
 ---
 title: Your agent got a "refund sent" screenshot. The dispute clock kept running.
+seo_title: Fake refund screenshots and the dispute clock
 date: 2026-11-16
 summary: A fake "refund sent" screenshot does not stop the card dispute clock, and an agent that believes it leaves its user without the money.
 ---

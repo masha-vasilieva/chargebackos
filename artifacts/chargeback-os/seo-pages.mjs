@@ -45,10 +45,19 @@ export function blogPages(dir) {
     }
     const slug = f.slice(0, -3);
     return {
-      route: `/blog/${slug}`, file: `blog-post-${slug}.html`, title: fields.title || slug,
+      route: `/blog/${slug}`, file: `blog-post-${slug}.html`, title: fields.title || slug, seoTitle: fields.seo_title || '',
       description: fields.summary || '', type: 'article', slug, date: fields.date || '', body: m ? m[2].trim() : '',
     };
   });
+}
+
+/** The <title> text: "<title> · Chargeback OS" if that fits Google's ~70 characters, else the title alone.
+ * Same rule as PageMeta in src/components/sandbox-ui.tsx. A long post headline gets a short
+ * `seo_title:` in its header block. */
+export const TITLE_MAX = 70;
+export function pageTitle(title) {
+  const full = `${title} · Chargeback OS`;
+  return full.length <= TITLE_MAX ? full : title;
 }
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -114,13 +123,35 @@ export function blogIndexHtml(posts) {
     + `<ul class="sb-prerender-list">${items}</ul><p><a href="${SITE}/feed.xml">RSS feed</a></p></main>`;
 }
 
+/** Structured data (schema.org) for one page: BlogPosting for posts, Blog for /blog, WebPage otherwise.
+ * The site-wide Organization and WebSite are static in index.html. */
+export function pageJsonLd(page, description = page.description) {
+  const url = SITE + page.route;
+  const org = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Chargeback OS', url: `${SITE}/` };
+  const isPartOf = { '@id': `${SITE}/#website` };
+  if (page.type === 'article') {
+    return {
+      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: page.title, description, url,
+      mainEntityOfPage: url, datePublished: page.date, dateModified: page.date, inLanguage: 'en',
+      author: org, publisher: org, isPartOf: { '@type': 'Blog', '@id': `${SITE}/blog#blog`, url: `${SITE}/blog` },
+    };
+  }
+  if (page.route === '/blog') {
+    return { '@context': 'https://schema.org', '@type': 'Blog', '@id': `${SITE}/blog#blog`, name: 'Chargeback OS blog', description, url, publisher: org, isPartOf };
+  }
+  return { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description, url, isPartOf, publisher: org };
+}
+/** A JSON-LD script tag; "<" is escaped so the JSON can never close the script early. */
+export const jsonLdScript = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
 /** Returns index.html with this page's title, description, Open Graph and canonical tags (and page.html in #root, if set). */
 export function pageHtml(indexHtml, page) {
   const url = SITE + page.route;
   const title = `${page.title} · Chargeback OS`;
   const description = page.description || 'Test how your AI agent handles failed deliveries, misleading refund claims, and deceptive sellers.';
   const swaps = [
-    [/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`],
+    [/<title>[^<]*<\/title>/, `<title>${esc(pageTitle(page.seoTitle || page.title))}</title>`],
+    [/<\/head>/, () => `${jsonLdScript(pageJsonLd(page, description))}\n  </head>`],
     [/(<meta name="description" content=")[^"]*(")/, `$1${esc(description)}$2`],
     [/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`],
     [/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(description)}$2`],

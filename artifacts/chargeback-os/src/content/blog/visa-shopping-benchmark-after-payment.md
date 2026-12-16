@@ -1,5 +1,6 @@
 ---
 title: Visa tested 22 models as shoppers. Roughly half of the failed runs still bought something.
+seo_title: Visa AI shopper test: 54% of failed runs still bought
 date: 2026-12-02
 summary: Visa's benchmark found 54% of failed shopping runs still bought something. The harder cases begin after payment.
 ---

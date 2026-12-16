@@ -1,5 +1,6 @@
 ---
 title: Card, bank transfer, stablecoin: what you can get back when your agent is lied to
+seo_title: Card, bank or stablecoin: what an agent can get back
 date: 2026-12-07
 summary: Card purchases come with dispute rights. Bank transfers come with narrow refund rules. Stablecoin payments come with none. Which rail an agent picks decides what happens after a seller lies.
 ---

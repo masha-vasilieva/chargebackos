@@ -238,7 +238,8 @@ test('blog: index lists posts, post page reads well, nav and back links work', a
   await expect(article.getByRole('heading', { level: 2 })).not.toHaveCount(0);
   await expect(article.locator('ol li')).toHaveCount(5);
   await expect(article.locator('a[href="https://chargebackos.dev/example"]')).toBeVisible();
-  await expect(page).toHaveTitle(/refund sent.*Chargeback OS/i);
+  // Long headline, so the tab shows its short seo_title (Semrush audit, 2026-12-16).
+  await expect(page).toHaveTitle('Fake refund screenshots and the dispute clock · Chargeback OS');
   const box = (await article.boundingBox())!;
   expect(box.width).toBeLessThanOrEqual(720);
   expect(box.width).toBeGreaterThan(300);
@@ -680,4 +681,24 @@ test.describe('plain page copies match the real pages', () => {
       expect(missing, `${file} lines not on ${route}`).toEqual([]);
     });
   }
+});
+
+// Semrush site audit, 2026-12-16: long post headlines made tab/search titles of 88-143
+// characters, and no page had structured data. The tab title now fits in 70 characters
+// (a short seo_title for long headlines) while the page keeps the full headline.
+test('search titles fit in 70 characters; the headline stays on the page; site structured data is present', async ({ page }) => {
+  await page.goto('/blog/mastercard-agent-probability-score');
+  const h1 = page.getByRole('heading', { level: 1 });
+  await expect(h1).toContainText('Mastercard can now estimate whether an agent made a purchase.');
+  // The short title fits with the site name, so it keeps it.
+  await expect(page).toHaveTitle("Mastercard's agent score and purchases gone wrong · Chargeback OS");
+  for (const route of ['/', '/blog', '/audit', '/blog/who-pays-when-agents-get-it-wrong', '/blog/authorized-agent-not-authorized-transaction']) {
+    await page.goto(route);
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+    expect((await page.title()).length, route).toBeLessThanOrEqual(70);
+  }
+  await page.goto('/blog');
+  await expect(page).toHaveTitle('Blog · Chargeback OS');
+  const graph = JSON.parse(await page.locator('head script[type="application/ld+json"]').first().textContent() ?? '{}')['@graph'];
+  expect(graph.map((n: { '@type': string }) => n['@type'])).toEqual(['Organization', 'WebSite']);
 });

@@ -1,5 +1,6 @@
 ---
 title: An authorized agent is not an authorized transaction. Banks are writing the gap into their terms.
+seo_title: An authorized agent isn't an authorized transaction
 date: 2026-12-16
 summary: Wells Fargo now treats an AI agent's transactions as yours, including ones caused by manipulated inputs. A senator asks where authorization really ends.
 ---

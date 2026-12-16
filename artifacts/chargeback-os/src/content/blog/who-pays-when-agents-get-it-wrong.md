@@ -1,5 +1,6 @@
 ---
 title: Who pays when an AI agent gets the purchase wrong? Three answers so far.
+seo_title: Who pays when an AI agent gets a purchase wrong?
 date: 2026-11-26
 summary: Visa, American Express and Mastercard give different answers to who pays for an agent's mistake. All of them rest on evidence.
 ---

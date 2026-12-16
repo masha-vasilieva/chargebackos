@@ -4,9 +4,11 @@ import { ArrowDownToLine, Check, Clipboard, FlaskConical, FolderOpen, X } from '
 import type { Run } from '@/lib/sandbox-api';
 import { sandboxApi } from '@/lib/sandbox-api';
 
+/** Tab/search title: "<title> · Chargeback OS" if it fits 70 characters, else the title alone (same rule as seo-pages.mjs). */
+export function pageTitle(title:string) { const full=`${title} · Chargeback OS`; return full.length<=70?full:title; }
 export function PageMeta({title,description}:{title:string;description?:string}) {
   useEffect(()=>{
-    document.title=`${title} · Chargeback OS`;
+    document.title=pageTitle(title);
     let meta=document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if(!meta) { meta=document.createElement('meta'); meta.name='description'; document.head.appendChild(meta); }
     meta.content=description||'A private developer sandbox for external purchasing agents. Scripted synthetic merchants, observable actions, and evidence-linked checks. Not safety certification.';
