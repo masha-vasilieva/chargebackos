@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 import { seoPages } from './seo-pages.mjs';
+import { parseMarkdown } from './src/lib/mini-markdown.ts';
 
 const rawPort = process.env.PORT;
 
@@ -34,7 +35,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
-    seoPages(path.resolve(import.meta.dirname)),
+    seoPages(path.resolve(import.meta.dirname), { parseMarkdown }),
     ...(process.env.NODE_ENV !== 'production' &&
     process.env.REPL_ID !== undefined
       ? [

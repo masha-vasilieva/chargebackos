@@ -55,3 +55,129 @@ test('the build plugin writes into Vite\'s resolved outDir, not a fixed folder',
   const files = readdirSync(path.join(tmp, 'custom-out'));
   for (const page of pages) assert.ok(files.includes(page.file), page.file);
 });
+
+// AI crawlers and AI tools that fetch a page mostly do not run JavaScript. Until
+// 2026-12-15 a post's page held only an empty #root, so they saw a title and a
+// one-line summary but none of the article. These tests keep the text in the HTML.
+import vm from 'node:vm';
+import ts from 'typescript';
+import { blogPages, articleHtml, blogIndexHtml, llmsTxt, rssXml } from '../seo-pages.mjs';
+
+const { parseMarkdown } = (() => {
+  const src = readFileSync(path.join(root, 'src/lib/mini-markdown.ts'), 'utf8');
+  const js = ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText;
+  const mod = { exports: {} };
+  vm.runInNewContext(js, { module: mod, exports: mod.exports });
+  return mod.exports;
+})();
+const posts = blogPages(path.join(root, 'src/content/blog'));
+const rootContent = html => /<div id="root">([\s\S]*)<\/div>\s*<script type="module"/.exec(html)?.[1] ?? '';
+const plain = s => s.replace(/\*\*|`|\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+test('every blog post page carries its full article text in the HTML (no JavaScript needed)', () => {
+  const withText = allPages(root, parseMarkdown);
+  for (const post of posts) {
+    const page = withText.find(p => p.route === post.route);
+    const html = pageHtml(index, page);
+    const body = rootContent(html);
+    assert.ok(body.includes('data-prerender="blog-post"'), post.route);
+    assert.ok(body.includes(`<h1>${plain(post.title)}</h1>`), `${post.route} has its title as the H1`);
+    // Every heading and every paragraph's opening words from the Markdown are in the page.
+    for (const block of parseMarkdown(post.body)) {
+      if (block.k === 'h2' || block.k === 'h3') assert.ok(body.includes(`>${plain(block.text)}</h`), `${post.route}: heading "${block.text}"`);
+      if (block.k === 'p') {
+        const first = block.inline.find(x => x.t === 'text' && x.v.trim().length > 12);
+        if (first) assert.ok(body.includes(plain(first.v.trim().slice(0, 40))), `${post.route}: paragraph "${first.v.slice(0, 40)}"`);
+      }
+    }
+    assert.ok(body.length > 2000, `${post.route} has real article text (${body.length} chars)`);
+    // Text only: no scripts added, the app's own script tags are unchanged.
+    assert.ok(!/<script/i.test(body), post.route);
+    assert.equal(html.match(/<script/g).length, index.match(/<script/g).length);
+    // In-site links are absolute, so they work for a crawler reading the file anywhere.
+    assert.ok(!/href="\//.test(body), `${post.route} has no relative links`);
+  }
+});
+
+test('the blog index page lists every post with its link and summary in the HTML', () => {
+  const html = pageHtml(index, allPages(root, parseMarkdown).find(p => p.route === '/blog'));
+  const body = rootContent(html);
+  for (const post of posts) {
+    assert.ok(body.includes(`href="${SITE}${post.route}"`), post.route);
+    assert.ok(body.includes(plain(post.description)), `${post.route} summary`);
+  }
+  // Newest first.
+  const order = posts.map(p => body.indexOf(`${SITE}${p.route}"`));
+  const byDate = [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug)).map(p => body.indexOf(`${SITE}${p.route}"`));
+  assert.deepEqual([...order].sort((a, b) => a - b), byDate);
+});
+
+test('other pages keep an empty #root (the app renders them)', () => {
+  for (const page of allPages(root, parseMarkdown).filter(p => !p.route.startsWith('/blog'))) {
+    assert.ok(pageHtml(index, page).includes('<div id="root"></div>'), page.route);
+  }
+});
+
+test('article text is HTML-escaped; unsafe link targets never become links', () => {
+  const post = { title: 'T <b>x</b>', date: '2026-12-15', body: 'Hello <script>alert(1)</script> & "q".\n\n[bad](javascript:alert(1)) [ok](/blog/x)' };
+  const html = articleHtml(post, parseMarkdown);
+  assert.ok(!html.includes('<script>'));
+  assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;q&quot;'));
+  assert.ok(!html.includes('javascript:'));
+  assert.ok(html.includes(`<a href="${SITE}/blog/x">ok</a>`));
+  assert.ok(html.includes('<h1>T &lt;b&gt;x&lt;/b&gt;</h1>'));
+  assert.ok(!blogIndexHtml([{ ...post, route: '/blog/x', slug: 'x', description: '<i>d</i>' }]).includes('<i>d</i>'));
+});
+
+test('llms.txt lists the site summary, every post (newest first) and the product pages', () => {
+  const txt = llmsTxt(posts);
+  assert.ok(txt.startsWith('# Chargeback OS\n\n> '));
+  let last = -1;
+  for (const post of [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))) {
+    const at = txt.indexOf(`- [${post.title}](${SITE}${post.route}): ${post.description}`);
+    assert.ok(at > last, post.route);
+    last = at;
+  }
+  for (const route of ['/example', '/guide', '/audit']) assert.ok(txt.includes(`(${SITE}${route})`), route);
+  assert.ok(!/@|mailto:/.test(txt), 'no contact details');
+});
+
+test('feed.xml is RSS 2.0 with one item per post, each with its full text', () => {
+  const xml = rssXml(posts, parseMarkdown);
+  assert.match(xml, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"/);
+  assert.equal((xml.match(/<item>/g) || []).length, posts.length);
+  for (const post of posts) {
+    const item = new RegExp(`<item><title>[^<]*</title><link>${SITE}${post.route}</link>[\\s\\S]*?</item>`).exec(xml)?.[0];
+    assert.ok(item, post.route);
+    assert.match(item, /<pubDate>\w{3}, \d{2} \w{3} \d{4} 09:00:00 GMT<\/pubDate>/);
+    assert.ok(item.includes('<content:encoded><![CDATA[<'), `${post.route} has full text`);
+  }
+  // A "]]>" in a post must not end the CDATA early and break the feed.
+  const tricky = rssXml([{ ...posts[0], body: 'a ]]> b' }], parseMarkdown);
+  assert.equal((tricky.match(/<!\[CDATA\[/g) || []).length, (tricky.match(/\]\]>/g) || []).length);
+  assert.ok(tricky.includes('a ]]&gt; b'));
+});
+
+test('the build writes llms.txt, feed.xml and blog pages with their text; robots.txt lets crawlers read them', () => {
+  const tmp = mkdtempSync(path.join(os.tmpdir(), 'seo-text-'));
+  mkdirSync(path.join(tmp, 'src/content'), { recursive: true });
+  cpSync(path.join(root, 'src/content/blog'), path.join(tmp, 'src/content/blog'), { recursive: true });
+  mkdirSync(path.join(tmp, 'dist/public'), { recursive: true });
+  copyFileSync(path.join(root, 'index.html'), path.join(tmp, 'dist/public/index.html'));
+  const plugin = seoPages(tmp, { parseMarkdown });
+  plugin.configResolved({ root: tmp, build: { outDir: 'dist/public' } });
+  plugin.closeBundle();
+  const out = f => readFileSync(path.join(tmp, 'dist/public', f), 'utf8');
+  assert.ok(out('llms.txt').startsWith('# Chargeback OS'));
+  assert.ok(out('feed.xml').includes('<rss version="2.0"'));
+  for (const post of posts) assert.ok(out(post.file).includes('data-prerender="blog-post"'), post.file);
+  assert.ok(out('blog.html').includes('data-prerender="blog-index"'));
+  assert.ok(out('example.html').includes('<div id="root"></div>'));
+  // index.html points feed readers at the feed.
+  assert.ok(index.includes('<link rel="alternate" type="application/rss+xml" title="Chargeback OS blog" href="https://chargebackos.dev/feed.xml" />'));
+  const robots = readFileSync(path.join(root, 'public/robots.txt'), 'utf8');
+  for (const blocked of robots.matchAll(/^Disallow:\s*(\S+)/gm)) {
+    for (const p of ['/blog', '/llms.txt', '/feed.xml']) assert.ok(!p.startsWith(blocked[1]), `${blocked[1]} blocks ${p}`);
+  }
+  assert.ok(!/User-agent:\s*(GPTBot|ClaudeBot|PerplexityBot|Google-Extended)/i.test(robots), 'AI crawlers are not singled out');
+});
