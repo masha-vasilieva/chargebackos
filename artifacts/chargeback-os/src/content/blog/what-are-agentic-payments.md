@@ -81,6 +81,7 @@ the agent waits for a refund that never comes
 agents in small amounts, Visa's report says chargeback windows and evidence
 rules "were designed for human-speed commerce", and chains of agents have "no
 established resolution mechanism" for unwinding a bad result.
+([When agents pay agents](/blog/agent-to-agent-payments-no-chargeback).)
 
 ## What you can get back depends on how the agent paid
 
