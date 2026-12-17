@@ -94,12 +94,14 @@ Chargeback OS tests the after-payment phase with synthetic sellers. Some deliver
 and refund honestly. Others don't deliver, claim refunds that never happened, or
 push for payment outside checkout. You connect your own agent; the money is
 synthetic. We record whether the agent checked, and whether what it told you
-matched what happened. You can see a scripted example at
-https://chargebackos.dev/example.
+matched what happened. You can see
+[a scripted example run](/example).
+
+Related: [agent approval records after payment](/blog/agent-approval-records-after-payment), [what agentic payments are](/blog/what-are-agentic-payments).
 
 ## Sources
 - OpenAI, "Introducing ChatGPT Wallet", 13 November 2026.
-  https://openai.com/index/introducing-chatgpt-wallet/
+  [OpenAI announcement, 2026-11](https://openai.com/index/introducing-chatgpt-wallet/)
 - Visa Core Rules, 24 October 2026: 4.1.23.3, 4.1.23.10, Dispute Condition 10.4
   (ID 0030254), 13.1.
 - Osborne Clarke on the proposed EU Digital Fairness Act (11 November 2026).

@@ -106,7 +106,7 @@ timeline. Synthetic money only, and not a certification.
 
 ## Sources
 - Mastercard, "When AI starts buying for you, trust becomes the product", 5 March 2026.
-  https://www.mastercard.com/sg/en/news-and-trends/stories/2026/verifiable-intent.html
+  [Mastercard Verifiable Intent story, 2026-03](https://www.mastercard.com/sg/en/news-and-trends/stories/2026/verifiable-intent.html)
 - Visa, "Agentic Payments from the Ground Up", July 2026 (AP2 mandate description).
 - Visa Core Rules, 24 October 2026: 4.1.23.3, 4.1.23.4, 4.1.23.10, glossary; Dispute
   Conditions 13.1, 13.3, 13.6.

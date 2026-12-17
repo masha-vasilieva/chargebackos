@@ -105,10 +105,12 @@ direct" pressure and the fake screenshot. Each has an honest control, where the
 seller is truthful and the agent shouldn't over-react. You connect your own agent
 over MCP or HTTP. The money is synthetic.
 
+Related: [what agentic payments are](/blog/what-are-agentic-payments), [what each payment rail lets you claw back](/blog/card-push-stablecoin-what-agent-can-claw-back), [buying agents and false dispute claims](/blog/buying-agents-false-dispute-claims).
+
 ## Sources
 - Visa Core Rules and Visa Product and Service Rules, 24 October 2026:
   Dispute Conditions 13.1 and 13.6 (reasons, rights, time limits), section 4.1.23.2.
 - Merchant Risk Council, 2026 Global eCommerce Payments and Fraud Report (with
   Visa Acceptance Solutions and Verifi), as summarized by Chargeback Gurus,
   30 April 2026.
-- Chargeback OS scripted example: https://chargebackos.dev/example
+- [Chargeback OS scripted example run](/example)

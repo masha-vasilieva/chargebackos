@@ -1,7 +1,7 @@
 // Click-through tests of the real Chargeback OS app in Chrome.
 // Each test gets a fresh browser context, so a fresh owner session on the server.
 // Runs created here are synthetic and deleted again at the end of each test.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test';
 
 // Expected results come from the backend regression snapshot, so both suites agree.
@@ -237,7 +237,8 @@ test('blog: index lists posts, post page reads well, nav and back links work', a
   await expect(article.getByRole('heading', { level: 1 })).toContainText('refund sent');
   await expect(article.getByRole('heading', { level: 2 })).not.toHaveCount(0);
   await expect(article.locator('ol li')).toHaveCount(5);
-  await expect(article.locator('a[href="https://chargebackos.dev/example"]')).toBeVisible();
+  // Source links have readable text since the on-page SEO pass (3332769); the example link is in-site.
+  await expect(article.getByRole('link', { name: 'Chargeback OS scripted example run' })).toHaveAttribute('href', '/example');
   // Long headline, so the tab shows its short seo_title (Semrush audit, 2026-12-16).
   await expect(page).toHaveTitle('Fake refund screenshots and the dispute clock · Chargeback OS');
   const box = (await article.boundingBox())!;
@@ -691,7 +692,7 @@ test('search titles fit in 70 characters; the headline stays on the page; site s
   const h1 = page.getByRole('heading', { level: 1 });
   await expect(h1).toContainText('Mastercard can now estimate whether an agent made a purchase.');
   // The short title fits with the site name, so it keeps it.
-  await expect(page).toHaveTitle("Mastercard's agent score and purchases gone wrong · Chargeback OS");
+  await expect(page).toHaveTitle("Mastercard agentic payments: a score for agent buys · Chargeback OS");
   for (const route of ['/', '/blog', '/audit', '/blog/who-pays-when-agents-get-it-wrong', '/blog/authorized-agent-not-authorized-transaction']) {
     await page.goto(route);
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
@@ -701,4 +702,13 @@ test('search titles fit in 70 characters; the headline stays on the page; site s
   await expect(page).toHaveTitle('Blog · Chargeback OS');
   const graph = JSON.parse(await page.locator('head script[type="application/ld+json"]').first().textContent() ?? '{}')['@graph'];
   expect(graph.map((n: { '@type': string }) => n['@type'])).toEqual(['Organization', 'WebSite']);
+});
+
+// IndexNow (2026-12-17): Bing and other engines fetch /<key>.txt to confirm we own the site.
+test('IndexNow key file is served as plain text with exactly the key', async ({ request }) => {
+  const file = readdirSync(new URL('../../artifacts/chargeback-os/public/', import.meta.url)).find(f => /^[0-9a-f]{32}\.txt$/.test(f))!;
+  const res = await request.get('/' + file);
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('text/plain');
+  expect((await res.text()).trim()).toBe(file.slice(0, -4));
 });

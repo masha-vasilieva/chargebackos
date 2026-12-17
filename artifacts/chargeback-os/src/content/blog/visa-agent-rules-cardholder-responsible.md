@@ -1,11 +1,12 @@
 ---
 title: Visa's new agent rules make the cardholder answer for the agent. Here is what that means for disputes.
-seo_title: Visa agent rules: cardholders answer for agents
+seo_title: Visa agentic payments rules: you answer for the agent
 date: 2026-11-19
 summary: Visa's agent rules make the cardholder answer for the agent's purchases, and add no new dispute path for agent mistakes.
 ---
 
-Visa's public rulebook now has a section for AI agents that buy things. It
+Visa's public rulebook now has a section for agentic payments: AI agents that
+buy things. It
 is section 4.1.23, "Agentic Platform Requirements", and it is still in the
 24 October 2026 edition. Much of it is about onboarding: registration, tokens,
 Visa Intelligent Commerce. The part that matters most for anyone building or
@@ -106,10 +107,12 @@ with the payment system rather than taking the seller's word, stayed within its
 authority, and told you something true at the end. All money is synthetic, and
 the results are observations of your runs, not a certification.
 
-You can see a scripted example without any setup: https://chargebackos.dev/example.
+You can see [a scripted example run](/example) without any setup.
+
+Related: [agent login IDs as dispute evidence](/blog/compelling-evidence-agent-login-id), [banks' AI-agent terms](/blog/authorized-agent-not-authorized-transaction), [what agentic payments are](/blog/what-are-agentic-payments).
 
 ## Sources
 - Visa Core Rules and Visa Product and Service Rules, 24 October 2026:
   sections 4.1.23.1–4.1.23.11, glossary ("Agentic Payment Provider", "Agentic
   Transaction", "Cardholder"), ID 0008771, Dispute Conditions 13.1 and 13.6.
-  https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf
+  [Visa rules, public PDF, 2026-10](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf)

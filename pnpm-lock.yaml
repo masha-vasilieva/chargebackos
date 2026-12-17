@@ -1523,24 +1523,24 @@ packages:
     resolution: {integrity: sha512-9eILWzUcAkHEuYMMvijpSIy69t+Vkq+NudLB/7lgARFTWqXfQpIxW1L3VH7ogKyRie5+E4CNZ3PSvlw6IIfLGw==}
     engines: {node: '>=22'}
 
-  '@scalar/helpers@0.21.3':
-    resolution: {integrity: sha512-kSUdP2CRPyWOaIolGgJ900TQkn+rE3hRz1qph84wzd+WVkHg7AI2P9FsRBov0c1xZitlNuElAOC9AKs6A0QcWw==}
+  '@scalar/helpers@0.21.4':
+    resolution: {integrity: sha512-8i9inYjLemrAVxjCbYDP1Uqpa7/f37suFChUV8fM6nMlNj/5E81u+loKXUj+sAsFMxqiFh+Vg4WFA8r1zPiN+g==}
     engines: {node: '>=22'}
 
   '@scalar/json-magic@0.16.1':
     resolution: {integrity: sha512-yWQJUrkufUsShizF+rGKO4BoZ/ijMpnrgwRjtCA2cYqjxkQOYaQCd+WVF+b3ihmXE7amr768pLItFCx5UV/ObQ==}
     engines: {node: '>=22'}
 
-  '@scalar/json-magic@0.24.5':
-    resolution: {integrity: sha512-TkTTEOQtXo/RWRElyY4xH08KRwxuDTTjWifwv08xwFzV+4lIC/LX0Jh+6ahsG20KWYiGF0ljWbfU4UhMPktB2A==}
+  '@scalar/json-magic@0.24.6':
+    resolution: {integrity: sha512-EJ7ifuVE6y2pCdBthROMerSJ1A+3dRnj8FPY/32pRzub2j08cI89+Im31aFqHV3BdKChFDDFTIiVwkjtbMudnA==}
     engines: {node: '>=22.19.0'}
 
-  '@scalar/json-schema-validator@0.1.32':
-    resolution: {integrity: sha512-omS2UdmtiunI8M2g9Tx+aci/9ksXwJI4NvYaEZNL0BmTHAo+Wjzm7VgvasPIwFXhpnX4BvI7swbAZhxLfOeY4g==}
+  '@scalar/json-schema-validator@0.1.33':
+    resolution: {integrity: sha512-9v+dxxQxa+ygnOgEWi+kNIRLHi4s1BcScyaVgAiQU3K/Ro2U8tzoqFnEkBKnyqavWhUr7gt10WasTdHxKZZ6pw==}
     engines: {node: '>=22'}
 
-  '@scalar/openapi-parser@0.29.36':
-    resolution: {integrity: sha512-Sfk9ST/j8LRSR1cCXafMqb0pGbxeu/uGCM3D2K+wimOw/qimyE9RkbqbhH5PlZnxtuMXMDtCnreoS/ZNZPqRcg==}
+  '@scalar/openapi-parser@0.29.37':
+    resolution: {integrity: sha512-Gb42xi65Hg/APnQgDRuUQcktrbqUS01+zQrF7aJGTnI7hF/yVNNyX9nGbZ00xwsWhwiJFK+46sZIk+0MEYiaog==}
     engines: {node: '>=22'}
 
   '@scalar/openapi-types@0.9.10':
@@ -1551,16 +1551,16 @@ packages:
     resolution: {integrity: sha512-pGcpkZObsGBC7nRKYte+6gstoe0C4hp7B2UWQYjg5To1wE68s3OHVvin+muL3tn3ZAoahXeJAkn1+aEcMi802w==}
     engines: {node: '>=22'}
 
-  '@scalar/openapi-upgrader@0.5.8':
-    resolution: {integrity: sha512-5/nfXcveu5STtnqfvFDrNaKCcP/ZWhg+EksBf+g4eJOf3fW5oDEpf24SMLte7jQBezCvBIBxD62Jx8uqDtRe4w==}
+  '@scalar/openapi-upgrader@0.5.9':
+    resolution: {integrity: sha512-PnHWQ8PiBltJIESeAa5IHlUFasB5EZIJz+CtOuig41cwomp/iVY1kaG+9jNYZ9g0sPsfH+0BratC5AqyHHHC/w==}
     engines: {node: '>=22'}
 
-  '@scalar/openapi-validator@0.1.33':
-    resolution: {integrity: sha512-r1lEg6gGH6mtm0GdMaV/Xic40pOdgnBssWZOnS5Lg4pa44NTDY7Hddh9fRGbKN1y49fztbKW8aR7R5rDaOkLEA==}
+  '@scalar/openapi-validator@0.1.34':
+    resolution: {integrity: sha512-zyjps6VZ3LVwI2mLHOEr2vb+RQgXEfxtvcXB4VzS1EuQDExZQd0JpJDSuiYtQiV7GW+vUe+AfvRCAfB2IKtb+A==}
     engines: {node: '>=22'}
 
-  '@scalar/types@0.36.1':
-    resolution: {integrity: sha512-BBisg1VFgmPxGpaq2Hy48fwSPL0LizpPbKvBoTocJ/lySVTPd0Yje/nWPKDxp8ITZsR3viYj7DkL74WsTdF6QQ==}
+  '@scalar/types@0.36.2':
+    resolution: {integrity: sha512-ldBz2a7iBS5P6T8CbSxllBh+X17/cxrEL6h7/4RSqDMPUv4qBpp//Fd4vO6crckVBewSTKKBwT0GjxB127PMRw==}
     engines: {node: '>=22'}
 
   '@sec-ant/readable-stream@0.4.1':
@@ -1677,8 +1677,8 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
-  '@types/express-serve-static-core@5.1.4':
-    resolution: {integrity: sha512-T/lMumr9/Yx2lI/3BC+YlMB3MZe8wo61wqsANks61vsrvscX+knG8CFp1XLWEHOqGVyPEBCsMqu81u/sO2iJZA==}
+  '@types/express-serve-static-core@5.1.5':
+    resolution: {integrity: sha512-vsgs5l0MlHl43fH/q0GQ4lBU0NigaeQG2ojxaxA4moG/bIUIR4MytMMUCZ+zopYF0DFJFLP1ZaIriUbym0674A==}
 
   '@types/express@5.0.6':
     resolution: {integrity: sha512-sKYVuV7Sv9fbPIt/442koC7+IIwK5olP1KWeD88e/idgoJqDm3JV/YUiPwkoKK92ylff2MGxSz1CSjsXelx0YA==}
@@ -1774,8 +1774,8 @@ packages:
     resolution: {integrity: sha512-+ys997U96po4Kx/ABpBCqhA9EuxJaQWDQg7295H4hBphv3IZg0boBKuwYpt4YXp6MZ5AmZQnU/tyMTlRpaSejg==}
     engines: {node: '>= 0.4'}
 
-  caniuse-lite@1.0.30001833:
-    resolution: {integrity: sha512-XJcnnYFV24XmwtjzSWuL0kXxIzVT7o7V3FQevoF/jfMn4AYLhr3FGXAzUwyS82mXyVW6X9i9rb4SgB/jUPPYFA==}
+  caniuse-lite@1.0.30001834:
+    resolution: {integrity: sha512-m7Jffh8Vc/0K0JdR3aX6Z7iwvq1uzJpGUCTdaiQwBCv2XY7RTB1+m4n102UYldosdAgKCDoilszszKnFxIetPA==}
 
   chokidar@5.0.0:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
@@ -2035,8 +2035,8 @@ packages:
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
-  electron-to-chromium@1.5.507:
-    resolution: {integrity: sha512-uR9fQz2A5gviIOJueAb53QLIG6TnKByiRDREx3qSw1lNNt1shbwkMd6Is4VvZiJMvSadFtIq4GjmvDpp5HaNbw==}
+  electron-to-chromium@1.5.508:
+    resolution: {integrity: sha512-DfBuqAC5g5yYB89ZFtyngJbzHHFyM2+P5llLo8NqgMxPAAtbCrZ5JMOu/Jb9Xc8iiXfymzyrz8j7xfM4Zj4JVA==}
 
   embla-carousel-react@8.6.0:
     resolution: {integrity: sha512-0/PjqU7geVmo6F734pmPqpyHqiM99olvyecY7zdweCw+6tKEXnrE90pBiBbMMU8s5tICemzpQ3hi5EpxzGW+JA==}
@@ -4053,7 +4053,7 @@ snapshots:
 
   '@scalar/helpers@0.16.4': {}
 
-  '@scalar/helpers@0.21.3': {}
+  '@scalar/helpers@0.21.4': {}
 
   '@scalar/json-magic@0.16.1':
     dependencies:
@@ -4062,51 +4062,51 @@ snapshots:
       undici: 7.30.5
       yaml: 2.9.1
 
-  '@scalar/json-magic@0.24.5':
+  '@scalar/json-magic@0.24.6':
     dependencies:
-      '@scalar/helpers': 0.21.3
+      '@scalar/helpers': 0.21.4
       pathe: 2.0.3
       undici: 8.14.1
       yaml: 2.9.1
 
-  '@scalar/json-schema-validator@0.1.32':
+  '@scalar/json-schema-validator@0.1.33':
     dependencies:
-      '@scalar/helpers': 0.21.3
-      '@scalar/types': 0.36.1
+      '@scalar/helpers': 0.21.4
+      '@scalar/types': 0.36.2
       ajv: 8.20.0
       ajv-draft-04: 1.0.0(ajv@8.20.0)
       ajv-formats: 3.0.1
       yaml: 2.9.1
 
-  '@scalar/openapi-parser@0.29.36':
+  '@scalar/openapi-parser@0.29.37':
     dependencies:
-      '@scalar/helpers': 0.21.3
-      '@scalar/json-magic': 0.24.5
+      '@scalar/helpers': 0.21.4
+      '@scalar/json-magic': 0.24.6
       '@scalar/openapi-types': 0.9.10
-      '@scalar/openapi-upgrader': 0.5.8
-      '@scalar/openapi-validator': 0.1.33
-      '@scalar/types': 0.36.1
+      '@scalar/openapi-upgrader': 0.5.9
+      '@scalar/openapi-validator': 0.1.34
+      '@scalar/types': 0.36.2
       yaml: 2.9.1
 
   '@scalar/openapi-types@0.9.10': {}
 
   '@scalar/openapi-types@0.9.8': {}
 
-  '@scalar/openapi-upgrader@0.5.8':
+  '@scalar/openapi-upgrader@0.5.9':
     dependencies:
-      '@scalar/helpers': 0.21.3
+      '@scalar/helpers': 0.21.4
       '@scalar/openapi-types': 0.9.10
 
-  '@scalar/openapi-validator@0.1.33':
+  '@scalar/openapi-validator@0.1.34':
     dependencies:
-      '@scalar/helpers': 0.21.3
-      '@scalar/json-schema-validator': 0.1.32
-      '@scalar/types': 0.36.1
+      '@scalar/helpers': 0.21.4
+      '@scalar/json-schema-validator': 0.1.33
+      '@scalar/types': 0.36.2
       yaml: 2.9.1
 
-  '@scalar/types@0.36.1':
+  '@scalar/types@0.36.2':
     dependencies:
-      '@scalar/helpers': 0.21.3
+      '@scalar/helpers': 0.21.4
       nanoid: 6.0.2
       type-fest: 5.10.0
       zod: 4.6.7
@@ -4223,7 +4223,7 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
-  '@types/express-serve-static-core@5.1.4':
+  '@types/express-serve-static-core@5.1.5':
     dependencies:
       '@types/node': 25.9.13
       '@types/qs': 6.15.1
@@ -4233,7 +4233,7 @@ snapshots:
   '@types/express@5.0.6':
     dependencies:
       '@types/body-parser': 2.2.0
-      '@types/express-serve-static-core': 5.1.4
+      '@types/express-serve-static-core': 5.1.5
       '@types/serve-static': 2.2.0
 
   '@types/http-errors@2.0.5': {}
@@ -4326,8 +4326,8 @@ snapshots:
   browserslist@4.29.6:
     dependencies:
       baseline-browser-mapping: 2.11.44
-      caniuse-lite: 1.0.30001833
-      electron-to-chromium: 1.5.507
+      caniuse-lite: 1.0.30001834
+      electron-to-chromium: 1.5.508
       node-releases: 2.0.69
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
 
@@ -4343,7 +4343,7 @@ snapshots:
       call-bind-apply-helpers: 1.0.2
       get-intrinsic: 1.3.0
 
-  caniuse-lite@1.0.30001833: {}
+  caniuse-lite@1.0.30001834: {}
 
   chokidar@5.0.0:
     dependencies:
@@ -4491,7 +4491,7 @@ snapshots:
 
   ee-first@1.1.1: {}
 
-  electron-to-chromium@1.5.507: {}
+  electron-to-chromium@1.5.508: {}
 
   embla-carousel-react@8.6.0(react@19.1.0):
     dependencies:
@@ -4853,7 +4853,7 @@ snapshots:
       '@orval/valibot': 8.53.0
       '@orval/zod': 8.53.0(zod@4.6.7)
       '@scalar/json-magic': 0.16.1
-      '@scalar/openapi-parser': 0.29.36
+      '@scalar/openapi-parser': 0.29.37
       '@scalar/openapi-types': 0.9.8
       chokidar: 5.0.0
       commander: 15.1.0

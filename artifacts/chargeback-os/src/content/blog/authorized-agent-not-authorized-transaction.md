@@ -7,8 +7,8 @@ summary: Wells Fargo now treats an AI agent's transactions as yours, including o
 
 Two things happened in the US in the past month. One bank wrote AI agents into
 its customer terms. Then a senator asked regulators what those terms can and
-can't do. Both are about the same question: when your agent pays, did you
-authorize that payment?
+can't do. Both are about the same question, the role of user consent in
+agentic payments: when your agent pays, did you authorize that payment?
 
 ## What Wells Fargo's terms now say
 
@@ -119,15 +119,15 @@ your runs; we don't certify agents.
 ## Sources
 - Wells Fargo, Online Access Agreement, version effective 24 November 2026,
   sections 15(d)–(f) and the Delegates section.
-  https://www.wellsfargo.com/online-banking/online-access-agreement/
+  [Wells Fargo Online Access Agreement](https://www.wellsfargo.com/online-banking/online-access-agreement/)
 - Senator Ruben Gallego, press release, 3 December 2026 (letter dated
-  2 December). https://www.gallego.senate.gov/news/press-releases/
+  2 December). [Senator Gallego press releases](https://www.gallego.senate.gov/news/press-releases/)
 - Biometric Update, "Banks seek to shift AI agent losses to consumers as
   regulators question authorization", 9 December 2026 (citing Reuters,
   7 December).
-  https://www.biometricupdate.com/202612/banks-seek-to-shift-ai-agent-losses-to-consumers-as-regulators-question-authorization
+  [Biometric Update article, 2026-12](https://www.biometricupdate.com/202612/banks-seek-to-shift-ai-agent-losses-to-consumers-as-regulators-question-authorization)
 - Regulation E, 12 CFR 1005.2(m) and official interpretation 2(m)-2 (CFPB
-  eRegulations). https://www.consumerfinance.gov/rules-policy/regulations/1005/2/
+  eRegulations). [CFPB eRegulations: Regulation E 1005.2](https://www.consumerfinance.gov/rules-policy/regulations/1005/2/)
 - The Paypers, "EU Parliament approves PSR and PSD3 fraud rules", December 2026.
-  https://thepaypers.com/regulations/news/european-parliament-approves-psr-and-psd3-payment-services-rules
+  [The Paypers article, 2026-12](https://thepaypers.com/regulations/news/european-parliament-approves-psr-and-psd3-payment-services-rules)
 - Not legal advice.

@@ -1,6 +1,6 @@
 ---
 title: Mastercard can now estimate whether an agent made a purchase. That's a different question from whether the purchase went right.
-seo_title: Mastercard's agent score and purchases gone wrong
+seo_title: Mastercard agentic payments: a score for agent buys
 date: 2026-12-11
 summary: Mastercard's new Agent Pay score estimates whether an agent made a purchase. Disputes start with what happens after.
 ---
@@ -100,12 +100,12 @@ a certification, just your agent's actions on a timeline.
 ## Sources
 - Mastercard press release, 30 September 2026: "Mastercard advances agentic
   commerce with new trust and intelligence services".
-  https://www.mastercard.com/global/en/news-and-trends/press/2026/september/new-trust-and-intelligence-services.html
+  [Mastercard press release, 2026-09](https://www.mastercard.com/global/en/news-and-trends/press/2026/september/new-trust-and-intelligence-services.html)
 - PaymentBrief, "Mastercard Agent Pay Trust Services Explained" (what was not published).
 - OpenAI, "Introducing ChatGPT Wallet", 13 November 2026.
 - Mastercard, "Verifiable Intent", 5 March 2026.
-  https://www.mastercard.com/sg/en/news-and-trends/stories/2026/verifiable-intent.html
+  [Mastercard Verifiable Intent story, 2026-03](https://www.mastercard.com/sg/en/news-and-trends/stories/2026/verifiable-intent.html)
 - Payments Dive, "Amex pushes for agentic standards", 29 April 2026 (Mastercard
   statement on Agent Pay protections).
-  https://www.paymentsdive.com/news/amex-pushes-for-agentic-standards/818782/
+  [Payments Dive article](https://www.paymentsdive.com/news/amex-pushes-for-agentic-standards/818782/)
 - Visa Core Rules, 24 October 2026, section 4.1.23.10.

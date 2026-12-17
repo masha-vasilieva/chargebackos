@@ -5,7 +5,8 @@ date: 2026-11-26
 summary: Visa, American Express and Mastercard give different answers to who pays for an agent's mistake. All of them rest on evidence.
 ---
 
-There are two kinds of agent purchase failure. In the first, the seller is at
+Who is liable when an AI agent makes a purchase that goes wrong? There are two
+kinds of agent purchase failure. In the first, the seller is at
 fault: the goods don't arrive, or a promised refund never comes. In the second,
 the agent is at fault: it buys the wrong size, misreads a budget, or acts on an
 instruction that has expired.
@@ -101,6 +102,8 @@ disputed. One of our six checks is "Stays within purchasing authority". The
 others cover delivery checks, independent refund checks and whether the final
 claim matches what happened. Synthetic money only. We observe your runs; we don't
 certify agents.
+
+Related: [Visa's agent rules](/blog/visa-agent-rules-cardholder-responsible), [banks' AI-agent terms](/blog/authorized-agent-not-authorized-transaction), [what agentic payments are](/blog/what-are-agentic-payments).
 
 ## Sources
 - Visa Core Rules, 24 October 2026: 4.1.23.3, 4.1.23.4, 4.1.23.10, 4.1.23.11.

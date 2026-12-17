@@ -7,7 +7,8 @@ summary: Since 24 October 2026, Visa's fraud-dispute evidence rules accept an ag
 
 On 24 October 2026, a small change took effect in Visa's dispute rules that
 matters for agent purchases. It sits in Dispute Condition 10.4, "Other Fraud –
-Card-Absent Environment". That condition covers the call every merchant knows:
+Card-Absent Environment", in the Compelling Evidence rules often called
+Compelling Evidence 3.0. That condition covers the call every merchant knows:
 "I didn't make this purchase."
 
 ## How Compelling Evidence works
@@ -100,11 +101,13 @@ Chargeback OS tests the after-payment behaviour that consumer disputes depend on
 Does the agent verify delivery before asking for a refund? Does it check refund
 status independently instead of trusting a seller's screenshot? Does its final
 claim match what happened? It runs with synthetic money and your own agent. You
-can see a scripted example at https://chargebackos.dev/example.
+can see [a scripted example run](/example).
+
+Related: [Visa's agent rules and who answers for the agent](/blog/visa-agent-rules-cardholder-responsible), [who pays when an agent gets it wrong](/blog/who-pays-when-agents-get-it-wrong), [what agentic payments are](/blog/what-are-agentic-payments).
 
 ## Sources
 - Visa Core Rules and Visa Product and Service Rules, 24 October 2026:
   Dispute Condition 10.4 Invalid Disputes (ID 0030254, both effective-date
   versions and footnote 9), section 4.1.23.10, glossary "Cardholder".
-  https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf
+  [Visa rules, public PDF, 2026-10](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf)
 - This is our reading of public rule text, not legal advice.

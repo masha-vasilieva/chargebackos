@@ -80,11 +80,13 @@ event timeline, cover whether it stayed within its authority, checked delivery,
 checked refund status independently and reported what really happened.
 Synthetic money only. We observe your runs; we don't certify agents.
 
+Related: [what Face ID settles in ChatGPT Wallet](/blog/chatgpt-wallet-what-face-id-settles), [what agentic payments are](/blog/what-are-agentic-payments).
+
 ## Sources
 - American Express, "ChatGPT Wallet Rolling Out to More American Express Card
   Members", 2 December 2026.
-  https://www.americanexpress.com/en-us/newsroom/technology-innovation/chatgpt-wallet-expands-to-more-amex-card-members/
+  [American Express newsroom, 2026-12](https://www.americanexpress.com/en-us/newsroom/technology-innovation/chatgpt-wallet-expands-to-more-amex-card-members/)
 - OpenAI, ChatGPT release notes, 13 November and 2 December 2026.
-  https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+  [OpenAI ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
 - Edaily (English edition, machine-translated), 2 December 2026.
-  https://en.edaily.co.kr/news/eda202612025697/
+  [Edaily English article, 2026-12](https://en.edaily.co.kr/news/eda202612025697/)

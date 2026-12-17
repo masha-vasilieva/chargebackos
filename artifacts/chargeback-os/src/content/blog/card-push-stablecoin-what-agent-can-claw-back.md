@@ -8,7 +8,8 @@ summary: Card purchases come with dispute rights. Bank transfers come with narro
 When an agent pays, it also picks the payment rail: a card, a bank transfer or a
 stablecoin. Most people never think about that choice. It matters most when
 something goes wrong, because each rail gives a different answer to the
-question "can I get my money back?"
+question "can I get my money back?" For stablecoin AI agent payments, the
+answer is the shortest.
 
 In short: cards have dispute rights, bank transfers have narrow refund rules,
 and stablecoins have none. Here is what each one actually covers when a seller
@@ -128,18 +129,18 @@ Synthetic money only. We observe your runs; we don't certify agents.
 **Sources**
 - Visa Core Rules, 24 October 2026: Dispute Condition 13.1; 4.1.23.10.
 - Regulation Z, 12 CFR 1026.13(a)(3) and (b)(1) (CFPB eRegulations).
-  https://www.consumerfinance.gov/rules-policy/regulations/1026/13/
+  [CFPB eRegulations: Regulation Z 1026.13](https://www.consumerfinance.gov/rules-policy/regulations/1026/13/)
 - Regulation E, 12 CFR 1005.2(m) and official interpretation 2(m)-2; 12 CFR
   1005.3(c)(3); 12 CFR 1005.11(a) (CFPB eRegulations).
-  https://www.consumerfinance.gov/rules-policy/regulations/1005/2/
-  https://www.consumerfinance.gov/rules-policy/regulations/1005/3/
+  [CFPB eRegulations: Regulation E 1005.2](https://www.consumerfinance.gov/rules-policy/regulations/1005/2/)
+  [CFPB eRegulations: Regulation E 1005.3](https://www.consumerfinance.gov/rules-policy/regulations/1005/3/)
 - New York DFS, Request for Information Regarding Consumer-Facing Agentic AI,
   3 December 2026.
 - Payment Systems Regulator, "APP fraud reimbursement protections".
-  https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/
+  [PSR consumer guide](https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/)
 - European Parliament, "Payment services deal: More protection from online
   fraud and hidden fees", 27 November 2025.
-  https://www.europarl.europa.eu/news/en/press-room/20251121IPR31540/payment-services-deal-more-protection-from-online-fraud-and-hidden-fees
+  [European Parliament press release, 2025-11](https://www.europarl.europa.eu/news/en/press-room/20251121IPR31540/payment-services-deal-more-protection-from-online-fraud-and-hidden-fees)
 - GENIUS Act, Public Law 119-27, 18 July 2025.
-  https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm
+  [GENIUS Act text, govinfo.gov](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm)
 - Not legal advice.

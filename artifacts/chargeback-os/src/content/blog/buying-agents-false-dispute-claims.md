@@ -8,7 +8,8 @@ summary: Buying agents can produce false 'not received' and 'not refunded' claim
 Most of what we write about is sellers lying to buying agents. This post is about
 the other direction. Buying agents will report "not delivered" and "refund
 not received" to their users, and sometimes to merchants and issuers. If those
-reports are wrong, they add to a dispute system that is already overloaded.
+reports are wrong, they become AI agent chargebacks that shouldn't exist, in a
+dispute system that is already overloaded.
 
 ## Where disputes stand
 
@@ -97,15 +98,17 @@ think that's part of the case for buyer-side tooling. Better evidence from the
 buyer side means fewer disputes that shouldn't exist, and stronger ones when the
 seller really did fail.
 
+Related: [the fake refund screenshot](/blog/refund-sent-screenshot-dispute-clock), [what agentic payments are](/blog/what-are-agentic-payments).
+
 ## Sources
 - Visa, "Visa Unveils New Services to Modernize Dispute Resolution Process",
   1 April 2026.
-  https://investor.visa.com/news/news-details/2026/Visa-Unveils-New-Services-to-Modernize-Dispute-Resolution-Process/default.aspx
+  [Visa press release, 2026-04](https://investor.visa.com/news/news-details/2026/Visa-Unveils-New-Services-to-Modernize-Dispute-Resolution-Process/default.aspx)
 - Mastercard, "What's the true cost of a chargeback?" (forecast from 2026
   research with Datos Insights; 359 million by 2029).
-  https://www.mastercard.com/global/en/news-and-trends/Insights/2025/what-s-the-true-cost-of-a-chargeback-in-2025.html
+  [Mastercard insights article, 2025](https://www.mastercard.com/global/en/news-and-trends/Insights/2025/what-s-the-true-cost-of-a-chargeback-in-2025.html)
 - Merchant Risk Council, 2026 Global eCommerce Payments and Fraud Report, via
   Chargeback Gurus summaries (28 and 30 April 2026).
 - Visa with Artemis Analytics, "Agentic Payments from the Ground Up", July 2026.
-  https://www.visa.com/vcom-assets/content/dam/visa/reimagine-visa/thought-leadership/documents/agentic-payments-report.pdf
+  [Visa report, 2026-07](https://www.visa.com/vcom-assets/content/dam/visa/reimagine-visa/thought-leadership/documents/agentic-payments-report.pdf)
 - Visa Core Rules, 24 October 2026: Dispute Condition 10.4 (ID 0030254), 4.1.23.10.

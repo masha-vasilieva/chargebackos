@@ -101,7 +101,7 @@ before-payment part. For after payment, try one of our scenarios.
 
 ## Sources
 - Visa press release on the Visa Agentic Commerce Benchmark, 5 November 2026.
-  https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22936.html
+  [Visa press release, 2026-11](https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22936.html)
 - Visa Core Rules, 24 October 2026: 4.1.23.4, 4.1.23.10, Dispute Condition 13.1.
 - Visa dispute services press release, 1 April 2026 (106 million disputes in 2025).
 - American Express Agent Purchase Protection, April 2026.

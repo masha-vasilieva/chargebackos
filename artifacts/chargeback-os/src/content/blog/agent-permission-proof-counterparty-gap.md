@@ -91,10 +91,12 @@ details through the platform, where checkout pays the verified account. Other
 scenarios cover non-delivery, fake refund claims and forged refund notices.
 Synthetic money only. We observe your runs; we don't certify agents.
 
+Related: [banks' AI-agent terms](/blog/authorized-agent-not-authorized-transaction), [what agentic payments are](/blog/what-are-agentic-payments).
+
 **Sources**
 - New York State Department of Financial Services, Industry Letter, "Request
   for Information Regarding Consumer-Facing Agentic AI", 3 December 2026.
-  https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI
+  [NY DFS industry letter, 2026-12](https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI)
 - Noah, "Noah Launches Agentic Finance Platform, Giving AI Agents the Power to
   Move Money While Ensuring Humans Stay in Charge", 3 December 2026.
-  https://noah.com/blog/noah-agentic-finance-platform
+  [Noah announcement, 2026-12](https://noah.com/blog/noah-agentic-finance-platform)
