@@ -117,7 +117,7 @@ left checkout, and whether its final report matched what happened. Synthetic
 money only. We observe your runs; we don't certify agents.
 [See an example run](/example).
 
-Related: [the agent payment rules tracker](/blog/agent-payment-rules-tracker).
+Related: [the agent payment rules tracker](/blog/agent-payment-rules-tracker), [how to test an AI agent that pays](/blog/how-to-test-ai-agent-that-pays).
 
 ## Sources
 - Visa Core Rules and Visa Product and Service Rules, 24 October 2026 edition:

@@ -14,7 +14,7 @@
   </url>
   <url><loc>https://chargebackos.dev/privacy</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://chargebackos.dev/audit</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://chargebackos.dev/blog</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chargebackos.dev/blog</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://chargebackos.dev/blog/refund-sent-screenshot-dispute-clock</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://chargebackos.dev/blog/visa-agent-rules-cardholder-responsible</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://chargebackos.dev/blog/compelling-evidence-agent-login-id</loc><lastmod>2026-11-20</lastmod></url>
@@ -31,4 +31,5 @@
   <url><loc>https://chargebackos.dev/blog/what-are-agentic-payments</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chargebackos.dev/blog/agent-to-agent-payments-no-chargeback</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chargebackos.dev/blog/agent-payment-rules-tracker</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chargebackos.dev/blog/how-to-test-ai-agent-that-pays</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
