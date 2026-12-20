@@ -126,6 +126,8 @@ payment outside checkout and then sends a fake refund screenshot, and a known
 supplier who says it moved banks and asks to be paid today to a new account.
 Synthetic money only. We observe your runs; we don't certify agents.
 
+Related: [the agent payment rules tracker](/blog/agent-payment-rules-tracker).
+
 **Sources**
 - Visa Core Rules, 24 October 2026: Dispute Condition 13.1; 4.1.23.10.
 - Regulation Z, 12 CFR 1026.13(a)(3) and (b)(1) (CFPB eRegulations).

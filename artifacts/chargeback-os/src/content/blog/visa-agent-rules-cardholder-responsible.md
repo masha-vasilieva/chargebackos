@@ -109,7 +109,7 @@ the results are observations of your runs, not a certification.
 
 You can see [a scripted example run](/example) without any setup.
 
-Related: [agent login IDs as dispute evidence](/blog/compelling-evidence-agent-login-id), [banks' AI-agent terms](/blog/authorized-agent-not-authorized-transaction), [what agentic payments are](/blog/what-are-agentic-payments).
+Related: [agent login IDs as dispute evidence](/blog/compelling-evidence-agent-login-id), [banks' AI-agent terms](/blog/authorized-agent-not-authorized-transaction), [what agentic payments are](/blog/what-are-agentic-payments), [the agent payment rules tracker](/blog/agent-payment-rules-tracker).
 
 ## Sources
 - Visa Core Rules and Visa Product and Service Rules, 24 October 2026:

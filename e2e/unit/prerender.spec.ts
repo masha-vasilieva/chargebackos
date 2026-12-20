@@ -75,3 +75,44 @@ test.describe('JavaScript on', () => {
     }
   });
 });
+
+// Blog tables on phones, JavaScript off (DES-4): stacked cards, column name above each value.
+test.describe('blog tables, JavaScript off', () => {
+  const route = '/blog/agent-payment-rules-tracker';
+  for (const [name, viewport] of [['desktop', { width: 1280, height: 800 }], ['phone', { width: 375, height: 812 }]] as const) {
+    test(`${name}: tables keep their text; on a phone rows are cards with labels and no sideways scroll`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(ORIGIN + route);
+      const tables = page.locator('[data-prerender="blog-post"] table');
+      await expect(tables).toHaveCount(4);
+      const heads = await tables.first().locator('th').allInnerTexts();
+      expect(heads).toEqual(['Rule', 'Status', 'What it means for agent disputes and refunds', 'Source']);
+      const cells = tables.first().locator('tbody tr').first().locator('td');
+      for (let k = 0; k < 4; k++) expect(await cells.nth(k).getAttribute('data-label')).toBe(heads[k]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+      const phone = viewport.width < 600;
+      const wrap = page.locator('[data-prerender="blog-post"] .sb-prerender-table').first();
+      const w = await wrap.evaluate(el => ({ scroll: el.scrollWidth, client: el.clientWidth }));
+      if (phone) expect(w.scroll).toBeLessThanOrEqual(w.client + 1);
+      for (let k = 0; k < 4; k++) {
+        const info = await cells.nth(k).evaluate(el => {
+          const cs = getComputedStyle(el), before = getComputedStyle(el, '::before');
+          return { display: cs.display, fontSize: parseFloat(cs.fontSize), label: before.content, labelSize: parseFloat(before.fontSize), width: el.getBoundingClientRect().width };
+        });
+        expect(info.fontSize).toBeGreaterThanOrEqual(15);
+        if (phone) {
+          expect(info.display).toBe('block');
+          expect(info.label).toBe(`"${heads[k]}"`);
+          expect(info.labelSize).toBeGreaterThanOrEqual(15);
+          expect(info.width).toBeGreaterThanOrEqual(viewport.width - 80);
+        } else {
+          expect(info.display).toBe('table-cell');
+        }
+      }
+      const link = cells.nth(3).locator('a').first();
+      await expect(link).toBeVisible();
+      const lb = (await link.boundingBox())!;
+      expect(lb.x + lb.width).toBeLessThanOrEqual(viewport.width + 1);
+    });
+  }
+});

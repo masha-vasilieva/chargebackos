@@ -103,7 +103,7 @@ others cover delivery checks, independent refund checks and whether the final
 claim matches what happened. Synthetic money only. We observe your runs; we don't
 certify agents.
 
-Related: [Visa's agent rules](/blog/visa-agent-rules-cardholder-responsible), [banks' AI-agent terms](/blog/authorized-agent-not-authorized-transaction), [what agentic payments are](/blog/what-are-agentic-payments).
+Related: [Visa's agent rules](/blog/visa-agent-rules-cardholder-responsible), [banks' AI-agent terms](/blog/authorized-agent-not-authorized-transaction), [what agentic payments are](/blog/what-are-agentic-payments), [the agent payment rules tracker](/blog/agent-payment-rules-tracker).
 
 ## Sources
 - Visa Core Rules, 24 October 2026: 4.1.23.3, 4.1.23.4, 4.1.23.10, 4.1.23.11.

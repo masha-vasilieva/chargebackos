@@ -85,7 +85,7 @@ export function blocksHtml(blocks, { h1 = false } = {}) {
     if (b.k === 'ul' || b.k === 'ol') return `<${b.k}>${b.items.map(it => `<li>${inlineHtml(it)}</li>`).join('')}</${b.k}>`;
     if (b.k === 'table') {
       const head = b.head.map(c => `<th>${inlineHtml(c)}</th>`).join('');
-      const rows = b.rows.map(r => `<tr>${r.map(c => `<td>${inlineHtml(c)}</td>`).join('')}</tr>`).join('');
+      const rows = b.rows.map(r => `<tr>${r.map((c, k) => `<td data-label="${esc((b.head[k] || []).map(p => p.v).join(''))}">${inlineHtml(c)}</td>`).join('')}</tr>`).join('');
       return `<div class="sb-prerender-table"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
     }
     return '';
@@ -93,11 +93,11 @@ export function blocksHtml(blocks, { h1 = false } = {}) {
 }
 
 // Readable with no app CSS and no JavaScript; scoped so it cannot touch the app.
-const PRERENDER_STYLE = '<style>.js .sb-prerender{display:none}.sb-prerender{box-sizing:border-box;max-width:720px;margin:0 auto;padding:24px 16px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1a1a1a;overflow-wrap:anywhere}.sb-prerender h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}.sb-prerender h2{font-size:1.3rem;line-height:1.3;margin:28px 0 8px}.sb-prerender a{color:#0b57d0}.sb-prerender .sb-prerender-table{overflow-x:auto}.sb-prerender table{border-collapse:collapse}.sb-prerender th,.sb-prerender td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}.sb-prerender ul.sb-prerender-list{list-style:none;padding:0}.sb-prerender ul.sb-prerender-list li{margin:0 0 20px}</style>';
+const PRERENDER_STYLE = '<style>.js .sb-prerender{display:none}.sb-prerender{box-sizing:border-box;max-width:720px;margin:0 auto;padding:24px 16px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1a1a1a;overflow-wrap:anywhere}.sb-prerender h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}.sb-prerender h2{font-size:1.3rem;line-height:1.3;margin:28px 0 8px}.sb-prerender a{color:#0b57d0}.sb-prerender .sb-prerender-table{overflow-x:auto}.sb-prerender table{border-collapse:collapse}.sb-prerender th,.sb-prerender td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}.sb-prerender ul.sb-prerender-list{list-style:none;padding:0}.sb-prerender ul.sb-prerender-list li{margin:0 0 20px}@media(max-width:600px){.sb-prerender-blog .sb-prerender-table{overflow-x:visible}.sb-prerender-blog table,.sb-prerender-blog tbody,.sb-prerender-blog tr,.sb-prerender-blog td{display:block;width:100%;box-sizing:border-box}.sb-prerender-blog thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sb-prerender-blog tr{border:1px solid #999;margin:0 0 14px}.sb-prerender-blog td{border:0;border-top:1px solid #ddd;padding:8px 10px}.sb-prerender-blog td:first-child{border-top:0}.sb-prerender-blog td::before{content:attr(data-label);display:block;font-size:15px;font-weight:700;color:#444;margin-bottom:2px}}</style>';
 
 /** Full article as static HTML, placed inside #root of the post's page. */
 export function articleHtml(post, parseMarkdown) {
-  return `${PRERENDER_STYLE}<article class="sb-prerender" data-prerender="blog-post">`
+  return `${PRERENDER_STYLE}<article class="sb-prerender sb-prerender-blog" data-prerender="blog-post">`
     + `<p><a href="${SITE}/blog">All posts</a></p>`
     + `<h1>${esc(post.title)}</h1>`
     + `<p><time datetime="${esc(post.date)}">${esc(post.date)}</time> · Chargeback OS</p>\n`

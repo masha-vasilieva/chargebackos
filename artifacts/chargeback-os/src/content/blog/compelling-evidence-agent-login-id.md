@@ -103,7 +103,7 @@ status independently instead of trusting a seller's screenshot? Does its final
 claim match what happened? It runs with synthetic money and your own agent. You
 can see [a scripted example run](/example).
 
-Related: [Visa's agent rules and who answers for the agent](/blog/visa-agent-rules-cardholder-responsible), [who pays when an agent gets it wrong](/blog/who-pays-when-agents-get-it-wrong), [what agentic payments are](/blog/what-are-agentic-payments).
+Related: [Visa's agent rules and who answers for the agent](/blog/visa-agent-rules-cardholder-responsible), [who pays when an agent gets it wrong](/blog/who-pays-when-agents-get-it-wrong), [what agentic payments are](/blog/what-are-agentic-payments), [the agent payment rules tracker](/blog/agent-payment-rules-tracker).
 
 ## Sources
 - Visa Core Rules and Visa Product and Service Rules, 24 October 2026:

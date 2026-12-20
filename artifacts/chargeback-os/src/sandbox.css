@@ -347,3 +347,16 @@ button.sb-scenario { display:inline; border:0; background:none; padding:0; color
   .sb-compare td:nth-of-type(1)::before { content:"Free sandbox: "; font-weight:bold; }
   .sb-compare td:nth-of-type(2)::before { content:"Audit: "; font-weight:bold; }
 }
+
+/* Blog tables on phones: each row becomes a stacked card, the column name above each value.
+   The table markup is unchanged (thead stays in the page, only visually hidden), so agents and
+   screen readers still read it as a table. Same rules as PRERENDER_STYLE in seo-pages.mjs. */
+@media (max-width:600px) {
+  .sb-blog-post .sb-table-wrap { overflow-x:visible; }
+  .sb-blog-post .sb-table, .sb-blog-post .sb-table tbody, .sb-blog-post .sb-table tr, .sb-blog-post .sb-table td { display:block; width:100%; box-sizing:border-box; }
+  .sb-blog-post .sb-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .sb-blog-post .sb-table tr { border:1px solid #999; margin:0 0 14px; }
+  .sb-blog-post .sb-table td { border:0; border-top:1px solid #ddd; padding:8px 10px; font-size:16px; }
+  .sb-blog-post .sb-table td:first-child { border-top:0; }
+  .sb-blog-post .sb-table td::before { content:attr(data-label); display:block; font-size:15px; font-weight:700; color:#444; margin-bottom:2px; }
+}

@@ -97,6 +97,8 @@ for payment outside checkout. We record which checks the agent ran and whether i
 final claim matched what happened. Synthetic money only. It's not a benchmark or
 a certification, just your agent's actions on a timeline.
 
+Related: [the agent payment rules tracker](/blog/agent-payment-rules-tracker).
+
 ## Sources
 - Mastercard press release, 30 September 2026: "Mastercard advances agentic
   commerce with new trust and intelligence services".

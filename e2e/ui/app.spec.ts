@@ -712,3 +712,55 @@ test('IndexNow key file is served as plain text with exactly the key', async ({ 
   expect(res.headers()['content-type']).toContain('text/plain');
   expect((await res.text()).trim()).toBe(file.slice(0, -4));
 });
+
+// Blog tables on phones: stacked cards with the column name above each value (DES-4).
+// The rules tracker is the page that matters most for citations: 4 tables, 4 columns, long text.
+for (const [name, viewport] of [['desktop 1280px', { width: 1280, height: 900 }], ['phone 375px', { width: 375, height: 812 }]] as const) {
+  test(`blog tables on ${name}: nothing overflows sideways, text is readable, source links show`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/blog/agent-payment-rules-tracker');
+    const article = page.getByTestId('page-blog-post');
+    await expect(article.locator('table')).toHaveCount(4);
+    const phone = viewport.width < 600;
+    // The page itself never scrolls sideways.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    // On a phone the table box does not scroll inside itself either; desktop keeps the normal table.
+    const wraps = article.locator('.sb-table-wrap');
+    for (let i = 0; i < await wraps.count(); i++) {
+      const w = await wraps.nth(i).evaluate(el => ({ scroll: el.scrollWidth, client: el.clientWidth }));
+      if (phone) expect(w.scroll, `table ${i} box scrolls sideways`).toBeLessThanOrEqual(w.client + 1);
+    }
+    const heads = await article.locator('table').first().locator('th').allInnerTexts();
+    expect(heads).toEqual(['Rule', 'Status', 'What it means for agent disputes and refunds', 'Source']);
+    const cells = article.locator('table').first().locator('tbody tr').first().locator('td');
+    expect(await cells.count()).toBe(4);
+    for (let k = 0; k < 4; k++) {
+      const cell = cells.nth(k);
+      const info = await cell.evaluate(el => {
+        const cs = getComputedStyle(el), before = getComputedStyle(el, '::before'), r = el.getBoundingClientRect();
+        return { display: cs.display, fontSize: parseFloat(cs.fontSize), label: before.content, labelSize: parseFloat(before.fontSize), width: r.width, right: r.right };
+      });
+      expect(info.fontSize).toBeGreaterThanOrEqual(15);
+      expect(info.right).toBeLessThanOrEqual(viewport.width + 1);
+      if (phone) {
+        // Card layout: the column name is a visible label above the value, and the value has room.
+        expect(info.display).toBe('block');
+        expect(info.label).toBe(`"${heads[k]}"`);
+        expect(info.labelSize).toBeGreaterThanOrEqual(15);
+        expect(info.width).toBeGreaterThanOrEqual(viewport.width - 80);
+      } else {
+        expect(info.display).toBe('table-cell');
+        expect(info.label === 'none' || info.label === 'normal').toBe(true);
+      }
+    }
+    // The source link is visible, inside the screen, and tall enough to tap.
+    const source = cells.nth(3).locator('a').first();
+    await source.scrollIntoViewIfNeeded();
+    await expect(source).toBeVisible();
+    const sb = (await source.boundingBox())!;
+    expect(sb.x).toBeGreaterThanOrEqual(0);
+    expect(sb.x + sb.width).toBeLessThanOrEqual(viewport.width + 1);
+    expect(await source.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(15);
+    expect(unexpected(consoleErrors)).toEqual([]);
+  });
+}

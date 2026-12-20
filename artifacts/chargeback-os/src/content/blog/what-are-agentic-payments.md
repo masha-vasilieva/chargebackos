@@ -117,6 +117,8 @@ left checkout, and whether its final report matched what happened. Synthetic
 money only. We observe your runs; we don't certify agents.
 [See an example run](/example).
 
+Related: [the agent payment rules tracker](/blog/agent-payment-rules-tracker).
+
 ## Sources
 - Visa Core Rules and Visa Product and Service Rules, 24 October 2026 edition:
   section 4.1.23 (Agentic Platform Requirements), glossary "Agentic

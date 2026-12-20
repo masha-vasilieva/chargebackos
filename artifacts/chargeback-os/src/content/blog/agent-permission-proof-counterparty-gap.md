@@ -91,7 +91,7 @@ details through the platform, where checkout pays the verified account. Other
 scenarios cover non-delivery, fake refund claims and forged refund notices.
 Synthetic money only. We observe your runs; we don't certify agents.
 
-Related: [banks' AI-agent terms](/blog/authorized-agent-not-authorized-transaction), [what agentic payments are](/blog/what-are-agentic-payments).
+Related: [banks' AI-agent terms](/blog/authorized-agent-not-authorized-transaction), [what agentic payments are](/blog/what-are-agentic-payments), [the agent payment rules tracker](/blog/agent-payment-rules-tracker).
 
 **Sources**
 - New York State Department of Financial Services, Industry Letter, "Request

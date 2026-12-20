@@ -116,6 +116,8 @@ record which checks your agent ran, whether any payment left checkout, and
 whether its final claim matched what happened. Synthetic money only. We observe
 your runs; we don't certify agents.
 
+Related: [the agent payment rules tracker](/blog/agent-payment-rules-tracker).
+
 ## Sources
 - Wells Fargo, Online Access Agreement, version effective 24 November 2026,
   sections 15(d)–(f) and the Delegates section.
