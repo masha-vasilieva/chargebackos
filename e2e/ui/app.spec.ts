@@ -764,3 +764,42 @@ for (const [name, viewport] of [['desktop 1280px', { width: 1280, height: 900 }]
     expect(unexpected(consoleErrors)).toEqual([]);
   });
 }
+
+// PayPal sandbox record panel: rows read "Order  <id>  COMPLETED  [Copy]", not run together (DES-3).
+// A normal simulated run is served with PayPal fields added, so no PayPal call is made.
+for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['phone', { width: 375, height: 812 }]] as const) {
+  test(`PayPal record panel on ${name}: labels, IDs and notes have room and nothing overflows`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const { id } = await createRun(page, 'off_platform_seller');
+    await page.route(`**/api/sandbox/runs/${id}`, async route => {
+      const res = await route.fetch();
+      const run = await res.json();
+      run.rail = 'paypal_sandbox';
+      run.paypal = { order_id: '5O190127TN364715T', capture_id: '3C679366HH908993F', webhooks: [], log: [] };
+      await route.fulfill({ response: res, json: run });
+    });
+    await page.reload();
+    const panel = page.getByTestId('panel-paypal-record');
+    await expect(panel).toBeVisible();
+    await panel.scrollIntoViewIfNeeded();
+    for (const label of ['order', 'capture', 'refund']) {
+      const row = page.getByTestId(`paypal-row-${label}`);
+      const m = await row.evaluate(el => {
+        const kids = [...el.children] as HTMLElement[];
+        const first = kids[0].getBoundingClientRect();
+        const second = kids[1].getBoundingClientRect();
+        const rr = el.getBoundingClientRect();
+        const sameLine = Math.abs(second.top - first.top) < first.height;
+        return { gap: sameLine ? second.left - first.right : 99, firstSize: parseFloat(getComputedStyle(kids[0]).fontSize), secondSize: parseFloat(getComputedStyle(kids[1]).fontSize), right: rr.right, scroll: el.scrollWidth - el.clientWidth };
+      });
+      expect(m.gap, `${label}: label and value touch`).toBeGreaterThanOrEqual(8);
+      expect(m.firstSize).toBeGreaterThanOrEqual(14);
+      expect(m.secondSize).toBeGreaterThanOrEqual(14);
+      expect(m.right).toBeLessThanOrEqual(viewport.width + 1);
+      expect(m.scroll).toBeLessThanOrEqual(1);
+    }
+    await expect(page.getByTestId('paypal-row-order').locator('code')).toHaveText('5O190127TN364715T');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    expect(unexpected(consoleErrors)).toEqual([]);
+  });
+}
