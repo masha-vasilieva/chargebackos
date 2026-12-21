@@ -5,7 +5,7 @@ date: 2026-12-15
 summary: Buying agents can produce false 'not received' and 'not refunded' claims without meaning to. Here is how to avoid it.
 ---
 
-Most of what we write about is sellers lying to buying agents. This post is about
+Most of what we write about is sellers making false claims to buying agents. This post is about
 the other direction. Buying agents will report "not delivered" and "refund
 not received" to their users, and sometimes to merchants and issuers. If those
 reports are wrong, they become AI agent chargebacks that shouldn't exist, in a

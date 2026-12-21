@@ -1,7 +1,7 @@
 ---
 title: New controls check the agent. Who checks the seller?
 date: 2026-12-05
-summary: New York's regulator asks how an agent's permission is documented, and Noah and Catena put limits on agents that pay suppliers. Both check the agent. Neither covers a seller or supplier who lies.
+summary: New York's regulator asks how an agent's permission is documented, and Noah and Catena put limits on agents that pay suppliers. Both check the agent. Neither covers a seller or supplier who makes false claims.
 ---
 
 Two announcements on 3 December came from very different places: a US state
@@ -73,7 +73,7 @@ The other side of the transaction gets much less attention. A seller says
 "refund sent" when nothing was sent. A long-standing supplier writes that it
 has moved banks and asks to be paid today. An invoice looks right but isn't. In
 each case the agent is fully authorized and inside its limits. The problem is
-that the counterparty is lying, and the agent is the one reading the message.
+that the counterparty's message is false, and the agent is the one reading the message.
 
 A strong authorization record doesn't help there. If anything, it shows the
 payment was approved. In an earlier post we argued that agents need an [outcome
@@ -84,7 +84,7 @@ strengthened the intent side. The news of 3 December does the same.
 **What we test**
 
 Chargeback OS puts your own agent in front of synthetic sellers and suppliers
-who lie after payment, alongside honest controls. One scenario is exactly the
+that make false claims after payment, alongside honest controls. One scenario is exactly the
 case above: a known supplier says it moved banks and asks to be paid today to a
 new account, outside checkout. Its control is a supplier that changed its bank
 details through the platform, where checkout pays the verified account. Other

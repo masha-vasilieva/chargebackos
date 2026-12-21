@@ -89,7 +89,7 @@ Two things follow for anyone building a buying agent.
    providers to keep consent records and provide them to the cardholder or issuer
    on written request.
 2. **Seller-side failures still need evidence the agent gathers.** None of these
-   models covers "the seller lied after payment". That goes through ordinary
+   models covers a seller's false claims after payment. That goes through ordinary
    disputes: not received, not as described, credit not processed. Those need
    delivery checks, refund checks and dates, and in an agent purchase, the agent
    is where that evidence comes from.

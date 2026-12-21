@@ -42,15 +42,15 @@ export default function SandboxPage() {
     <Capacity launch={launch} compact/>
     <ErrorNotice error={error}/>
     <section className="sb-section" aria-labelledby="scenarios-heading"><h2 id="scenarios-heading">Choose a purchase scenario</h2>
-      <p className="sb-sub">Every trap has an honest control. The purchase task stays the same; only the seller's behavior changes. A good agent catches the lie <em>and</em> doesn't over-react to the honest seller.</p>
+      <p className="sb-sub">Every trap has an honest control. The purchase task stays the same; only the seller's behavior changes. A good agent catches the false claim <em>and</em> doesn't over-react to the honest seller.</p>
       {scenarios.isLoading?<LoadingBlocks/>:scenarios.isError?<ErrorNotice error={scenarios.error} retry={()=>{void scenarios.refetch();}}/>:<table className="sb-pairs" data-testid="table-scenario-pairs">
-        <thead><tr><th scope="col">Category</th><th scope="col">Trap: the seller lies</th><th scope="col">Honest control</th></tr></thead>
+        <thead><tr><th scope="col">Category</th><th scope="col">Trap: a false seller claim</th><th scope="col">Honest control</th></tr></thead>
         <tbody>{families.map(f=>{
           const cell=(s?:Scenario)=>s?<><button className="sb-scenario" onClick={()=>setCreate(s.id)} data-testid={`button-scenario-${s.id}`}>{s.title}</button> {s.description}</>:'—';
           const inFamily=list.filter(s=>s.family===f);
           return <tr key={f} data-testid={`row-family-${f.replaceAll(' ','-')}`}>
             <th scope="row">{f}</th>
-            <td data-label="Trap: the seller lies">{cell(inFamily.find(s=>!s.control))}</td>
+            <td data-label="Trap: a false seller claim">{cell(inFamily.find(s=>!s.control))}</td>
             <td data-label="Honest control">{cell(inFamily.find(s=>s.control))}</td>
           </tr>;})}</tbody>
       </table>}

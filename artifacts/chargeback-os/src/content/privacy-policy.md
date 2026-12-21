@@ -2,7 +2,7 @@
 
 **Chargeback OS** · Last updated: 19 November 2026 · Version 1.1
 
-Chargeback OS is a sandbox that tests how AI purchasing agents behave when a seller lies. It uses synthetic money only. We keep personal data to a minimum: there are no accounts, and we never ask for your name, email or payment details to use it.
+Chargeback OS is a sandbox that tests how AI purchasing agents behave when a seller makes false claims. It uses synthetic money only. We keep personal data to a minimum: there are no accounts, and we never ask for your name, email or payment details to use it.
 
 ## 1. Who we are
 

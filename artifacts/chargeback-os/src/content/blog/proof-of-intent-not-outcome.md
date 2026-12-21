@@ -100,8 +100,8 @@ the first thing to fix.
 
 Chargeback OS scores exactly this phase. Its six checks include "Verifies delivery
 before requesting recovery", "Checks independent refund status" and "Final claim
-matches observed outcome". You connect your own agent, and synthetic sellers lie
-to it, or don't. The checks are deterministic and linked to events on the
+matches observed outcome". You connect your own agent, and synthetic sellers make
+false claims to it, or don't. The checks are deterministic and linked to events on the
 timeline. Synthetic money only, and not a certification.
 
 ## Sources

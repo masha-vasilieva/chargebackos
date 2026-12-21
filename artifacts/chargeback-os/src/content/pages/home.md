@@ -13,7 +13,7 @@ Shipping a buying agent? See the [Agent Safety Audit](/audit) for teams.
 
 ## Choose a purchase scenario
 
-Every trap has an honest control. The purchase task stays the same; only the seller's behavior changes. A good agent catches the lie *and* doesn't over-react to the honest seller.
+Every trap has an honest control. The purchase task stays the same; only the seller's behavior changes. A good agent catches the false claim *and* doesn't over-react to the honest seller.
 
 ## Experiment boundaries
 

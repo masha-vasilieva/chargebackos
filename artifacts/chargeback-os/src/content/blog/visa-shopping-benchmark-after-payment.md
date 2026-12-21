@@ -58,7 +58,7 @@ begin. After payment, the agent is still in the conversation:
   a refund it doesn't need.
 
 Choosing tests reasoning about what the user wants. These cases test what the
-agent treats as evidence when the counterparty is lying.
+agent treats as evidence when the counterparty's claims are false.
 
 ## Two kinds of failure, two kinds of test
 
@@ -77,7 +77,7 @@ screenshot runs down that clock](/blog/refund-sent-screenshot-dispute-clock).)
 
 ## Honest controls matter too
 
-A test that only includes lying sellers rewards paranoia. An agent that disputes
+A test that only includes dishonest sellers rewards paranoia. An agent that disputes
 everything would score well, and it would also generate the duplicate and
 unnecessary refund claims that merchants and issuers already struggle with. Visa
 processed 106 million disputes in 2025, up 35% since 2019, according to its April

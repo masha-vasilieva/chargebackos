@@ -70,7 +70,7 @@ models as shoppers, the models failed 42.8% of runs, and about 54% of failed
 runs still ended in a purchase. That test stopped before checkout and payment.
 ([More on the benchmark](/blog/visa-shopping-benchmark-after-payment).)
 
-**The seller lies to the agent.** This is the gap we work on. After payment, a
+**The seller misleads the agent.** This is the gap we work on. After payment, a
 seller says "refund sent" and shows a screenshot, or asks the agent to pay
 again outside checkout, or says its bank details have changed. If the agent
 believes the message, the money is gone, or the dispute deadline passes while
@@ -111,7 +111,7 @@ with the strongest protection.
 ## What we test
 
 Chargeback OS puts your own agent in front of synthetic sellers, some honest
-and some that lie after payment: non-delivery, fake refund notices, pressure to
+and some that make false claims after payment: non-delivery, fake refund notices, pressure to
 pay off-platform. We record which checks the agent ran, whether any payment
 left checkout, and whether its final report matched what happened. Synthetic
 money only. We observe your runs; we don't certify agents.

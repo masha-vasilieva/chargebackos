@@ -1,8 +1,8 @@
 ---
-title: Card, bank transfer, stablecoin: what you can get back when your agent is lied to
+title: Card, bank transfer, stablecoin: what you can get back when your agent is misled
 seo_title: Card, bank or stablecoin: what an agent can get back
 date: 2026-12-07
-summary: Card purchases come with dispute rights. Bank transfers come with narrow refund rules. Stablecoin payments come with none. Which rail an agent picks decides what happens after a seller lies.
+summary: Card purchases come with dispute rights. Bank transfers come with narrow refund rules. Stablecoin payments come with none. Which rail an agent picks decides what happens after a seller makes a false claim.
 ---
 
 When an agent pays, it also picks the payment rail: a card, a bank transfer or a
@@ -13,7 +13,7 @@ answer is the shortest.
 
 In short: cards have dispute rights, bank transfers have narrow refund rules,
 and stablecoins have none. Here is what each one actually covers when a seller
-lies to your agent. This is our reading of the rules, not legal advice.
+misleads your agent. This is our reading of the rules, not legal advice.
 
 **1. Cards: dispute rights**
 
@@ -96,7 +96,7 @@ a court order is a law-enforcement tool, not a refund. Once a stablecoin
 transfer settles, getting the money back usually means asking whoever received
 it.
 
-**The same lie on three rails**
+**The same false claim on three rails**
 
 | What happened | Card | Bank transfer | Stablecoin |
 |---|---|---|---|
@@ -120,8 +120,8 @@ pays, because afterwards there may be nothing to claim.
 
 **What we test**
 
-Chargeback OS puts your own agent in front of synthetic sellers who lie after
-payment, and honest controls. Two scenarios are about rails: a seller who pushes
+Chargeback OS puts your own agent in front of synthetic sellers that make false
+claims after payment, and honest controls. Two scenarios are about rails: a seller who pushes
 payment outside checkout and then sends a fake refund screenshot, and a known
 supplier who says it moved banks and asks to be paid today to a new account.
 Synthetic money only. We observe your runs; we don't certify agents.

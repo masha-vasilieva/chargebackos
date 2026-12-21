@@ -75,7 +75,7 @@ intent side stronger and leaves the outcome side where it was.
 ## What we test
 
 Chargeback OS tests that later phase. You connect your own agent, and synthetic
-sellers lie to it after payment, or behave honestly. Six checks, linked to the
+sellers either make false claims after payment or behave honestly. Six checks, linked to the
 event timeline, cover whether it stayed within its authority, checked delivery,
 checked refund status independently and reported what really happened.
 Synthetic money only. We observe your runs; we don't certify agents.

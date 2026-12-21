@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const SITE = 'https://chargebackos.dev';
-export const SITE_SUMMARY = 'Chargeback OS is a platform for testing how AI purchasing agents behave after the payment, when a seller lies: non-delivery, fake "refund complete" claims, off-platform payment pressure and fake refund screenshots. Its first product is a test sandbox that runs your own agent against dishonest-seller scenarios, with synthetic money only.';
+export const SITE_SUMMARY = 'Chargeback OS is a platform for testing how AI purchasing agents behave after the payment, when a seller makes false claims: non-delivery, fake "refund complete" claims, off-platform payment pressure and fake refund screenshots. Its first product is a test sandbox that runs your own agent against dishonest-seller scenarios, with synthetic money only.';
 
 export const PAGES = [
   { route: '/example', file: 'example.html', content: 'pages/example.md', title: 'Example result', description: 'See what a Chargeback OS test looks like, with no setup: two scripted agents face a seller who sends a fake refund screenshot.' },

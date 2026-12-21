@@ -51,7 +51,7 @@ it back.
 False claims are common in disputes, in both directions. In the Merchant Risk
 Council's 2026 Global eCommerce Payments and Fraud Report, merchants named false
 "not received" claims as the most common form of refund and policy abuse (52%).
-That is buyers lying to merchants. The mirror image is a seller saying "refunded"
+That is buyers making false claims to merchants. The mirror image is a seller saying "refunded"
 to make a buyer go away. It is cheap and needs no technical skill. It works on any
 counterparty that treats a message as proof.
 

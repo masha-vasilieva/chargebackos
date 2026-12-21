@@ -109,8 +109,8 @@ live in the agent's session, and today mostly nowhere.
 
 ## What we test
 
-Chargeback OS puts your own agent in front of synthetic sellers that lie after
-payment, alongside honest ones. The lies are manipulated inputs: a fake refund
+Chargeback OS puts your own agent in front of synthetic sellers that make false
+claims after payment, alongside honest ones. Those claims are manipulated inputs: a fake refund
 notice, a push to pay outside checkout, a supplier's "new bank account". We
 record which checks your agent ran, whether any payment left checkout, and
 whether its final claim matched what happened. Synthetic money only. We observe
